@@ -1,62 +1,180 @@
-const LINK_ACTIONS = {
-  GitHub: "external",
-  Portfolio: "portfolio",
-  Demo: "demo",
-  "Aviso Legal": "legal",
-  Privacidad: "privacidad"
-};
+import { SITE, linkKind } from "../config.js";
+import { playClick } from "../utils/audio.js";
 
-export default function Footer({ profile, onNavigate }) {
+export default function Footer({ profile, tabs = [], activeTab, onTab, onNavigate, onPortal }) {
   const year = new Date().getFullYear();
+  const links = profile?.links || [];
 
-  function handle(link) {
-    const action = LINK_ACTIONS[link.label];
-    if (action === "external") {
-      window.open(link.url, "_blank", "noreferrer");
-      return;
-    }
-    if (action === "demo") {
-      onNavigate && onNavigate("demo");
-      return;
-    }
-    onNavigate && onNavigate(action);
+  function goTab(id) {
+    playClick();
+    onTab && onTab(id);
+  }
+
+  function goPage(id) {
+    playClick();
+    onNavigate && onNavigate(id);
+  }
+
+  function goLink(link) {
+    playClick();
+    const kind = linkKind(link);
+    if (kind === "portal") return onPortal(link.url || SITE.website);
+    if (kind === "external") return window.open(link.url, "_blank", "noopener,noreferrer");
+    if (kind === "demo") return goTab("zones");
+    return goPage(kind);
   }
 
   return (
     <footer className="footer">
-      <div className="footer-top">
-        <div className="footer-block">
-          <h4>SECTOR</h4>
-          <p>Reus · Tarragona · Catalunya</p>
+      <div className="footer-status">
+        <span className="footer-status-item">
+          <span className="dot" /> SISTEMA OPERATIU
+        </span>
+        <span className="footer-status-item">SECTOR: BAIX CAMP · TARRAGONÈS</span>
+        <span className="footer-status-item footer-status-hide">v{SITE.version}</span>
+        <span className="footer-status-item footer-status-right">41.1556 N · 1.1076 E</span>
+      </div>
+
+      <div className="footer-grid">
+        <div className="footer-block footer-brand">
+          <div className="footer-logo">
+            <span className="brand-mark" aria-hidden="true"><span /></span>
+            <span className="footer-logo-text">
+              REUS<span className="brand-slash">//</span>TARRAGONA
+            </span>
+          </div>
+          <p className="footer-tagline">
+            Un panell que converteix el patrimoni del Camp de Tarragona en un univers
+            RPG de neó, missions i memòria local.
+          </p>
+          <p className="footer-dim">
+            Projecte personal de {profile?.name || SITE.author} (@{profile?.alias || SITE.alias}),
+            desenvolupador a Reus i Tarragona.
+          </p>
+          <div className="footer-brand-actions">
+            <button
+              type="button"
+              className="portal-btn portal-btn-sm"
+              onClick={() => {
+                playClick();
+                onPortal(SITE.website);
+              }}
+            >
+              <span className="portal-dot" aria-hidden="true" />
+              urukais.com
+              <span className="portal-arrow" aria-hidden="true">↗</span>
+            </button>
+            <a
+              className="footer-icon-link"
+              href={SITE.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub de l'autor"
+            >
+              GitHub
+            </a>
+          </div>
         </div>
+
         <div className="footer-block">
-          <h4>AUTOR</h4>
-          <p>{profile.name}</p>
-          <p className="dim">@{profile.alias}</p>
-        </div>
-        <div className="footer-block">
-          <h4>ENLACES</h4>
+          <h4>EXPLORAR</h4>
           <ul>
-            {profile.links.map((l) => (
-              <li key={l.label}>
-                <button type="button" className="link-btn" onClick={() => handle(l)}>
-                  {l.label}
+            {tabs.map((t) => (
+              <li key={t.id}>
+                <button
+                  type="button"
+                  className={`link-btn ${activeTab === t.id ? "is-active" : ""}`}
+                  onClick={() => goTab(t.id)}
+                >
+                  <span className="footer-bullet" aria-hidden="true">{t.icon}</span>
+                  {t.label}
                 </button>
               </li>
             ))}
+            <li>
+              <button type="button" className="link-btn" onClick={() => goPage("portfolio")}>
+                <span className="footer-bullet" aria-hidden="true">▸</span>
+                Portfolio
+              </button>
+            </li>
           </ul>
         </div>
+
         <div className="footer-block">
-          <h4>LEGAL</h4>
-          <p className="dim">Projecte personal sense ànim de lucre.</p>
-          <p className="dim">
-            Les marques i noms citats pertanyen als seus respectius titulars.
+          <h4>ENLLAÇOS</h4>
+          <ul>
+            {links.map((l) => (
+              <li key={l.label}>
+                <button type="button" className="link-btn" onClick={() => goLink(l)}>
+                  <span className="footer-bullet" aria-hidden="true">▸</span>
+                  {l.label}
+                  {linkKind(l) === "portal" && <span className="footer-ext" aria-hidden="true">↗</span>}
+                </button>
+              </li>
+            ))}
+            <li>
+              <a className="link-btn" href={SITE.book} target="_blank" rel="noreferrer">
+                <span className="footer-bullet" aria-hidden="true">▸</span> El llibre
+                <span className="footer-ext" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a className="link-btn" href={SITE.repo} target="_blank" rel="noreferrer">
+                <span className="footer-bullet" aria-hidden="true">▸</span> Codi font
+                <span className="footer-ext" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div className="footer-block">
+          <h4>CONTACTE</h4>
+          <ul>
+            <li>
+              <a className="link-btn" href={`mailto:${SITE.email}`}>
+                <span className="footer-bullet" aria-hidden="true">✉</span> {SITE.email}
+              </a>
+            </li>
+            <li>
+              <span className="footer-dim">📍 {profile?.location || SITE.location}</span>
+            </li>
+            <li>
+              <span className="footer-dim">Resposta en un o dos dies.</span>
+            </li>
+          </ul>
+          <h4 className="footer-subhead">LEGAL</h4>
+          <ul>
+            <li>
+              <button type="button" className="link-btn" onClick={() => goPage("legal")}>
+                Avís legal
+              </button>
+            </li>
+            <li>
+              <button type="button" className="link-btn" onClick={() => goPage("privacidad")}>
+                Privacitat
+              </button>
+            </li>
+          </ul>
+          <p className="footer-dim footer-legal-note">
+            Projecte cultural sense ànim de lucre. Marques i noms citats pertanyen als
+            seus titulars. Les imatges del futur són generades amb IA.
           </p>
         </div>
       </div>
+
       <div className="footer-bottom">
-        <span>© {year} {profile.name} · Tots els drets reservats</span>
-        <span className="footer-sig">// CÓDIGO FORJADO EN EL MEDITERRÁNEO</span>
+        <span>© {year} {profile?.name || SITE.author} · Tots els drets reservats</span>
+        <span className="footer-sig">// FORJAT AL MEDITERRANI · VERMUT &amp; COMMITS</span>
+        <button
+          type="button"
+          className="to-top"
+          onClick={() => {
+            playClick();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
+          ↑ Tornar a dalt
+        </button>
       </div>
     </footer>
   );

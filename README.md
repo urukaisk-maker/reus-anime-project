@@ -1,86 +1,239 @@
-# 🌸 Reus & Tarragona · Anime Cyberpunk Edition 🎮
+<div align="center">
 
-> "No hago software para las masas: hago software para las personas."
-> — Manuel Casimiro Carrasco, Reus
+# REUS // TARRAGONA · NEON EDITION 2077
 
-Panel web interactivo que transforma las calles, monumentos e historia del Baix Camp y Tarraco en un universo RPG de neón y misiones.
+**El patrimoni del Camp de Tarragona, convertit en un panell RPG de neó.**
 
----
+Zones reals · Missions de desenvolupador · Inventari llegendari · Còdex cultural · Un arxiu del futur
 
-## ⚡ Stack
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
+[![Node](https://img.shields.io/badge/Node-20-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![Express](https://img.shields.io/badge/Express-4-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+[![CI](https://img.shields.io/badge/CI-Docker%20build-2ea44f?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/docker-build.yml)
 
-- Frontend: React · Vite · Nginx · CSS cyberpunk propio
-- Backend: Node.js · Express · API REST con persistencia JSON
-- Infraestructura: Docker · Docker Compose
+[El projecte](#-què-és-això) · [Vista prèvia](#-vista-prèvia) · [Futur 2077](#-futur-2077--el-futur-de-reus-i-tarragona) · [Arrencar](#-arrencar-en-local) · [API](#-api) · [Autor](#-autor)
 
----
-
-## 🗺️ Contenido
-
-- 10 zonas reales con foto (Plaça de Prim, Campanar de Sant Pere, Casa Navàs, Gaudí Centre, Amfiteatre de Tarraco, etc.)
-- 9 misiones de desarrollador con barra de progreso
-- 10 objetos legendarios (Vermut, Avellana, Mulassa, Drac…)
-- 5 categorías culturales + 13 personajes históricos
-- Muro público con kudos y cooldown anti-spam
-- Modal holográfico 3D, CyberRain, audio FX y música lofi
+</div>
 
 ---
 
-## 🚀 Arrancar en local
+## 🌸 Què és això
 
-Necesitas Docker y Docker Compose.
+Un panell web interactiu on cada racó real de **Reus** i **Tarragona** és una carta col·leccionable: el Campanar de Sant Pere és una masmorra vertical, la Casa Navàs un gremi de disseny, l'Amfiteatre de Tarraco una arena. Al voltant d'aquestes zones hi ha missions de desenvolupador, un inventari de vermut i avellanes, un còdex de cultura popular i un mur de missatges obert.
 
-Clona el repo:
+La novetat de la versió **2.0** és **Futur 2077**: sis imatges generades amb IA que imaginen com seran la Plaça de Prim, el Campanar, el Mercat Central, l'Amfiteatre, el Balcó del Mediterrani i la Catedral d'aquí a cinquanta anys, acompanyades d'una línia temporal de 2026 a 2077.
 
-    git clone https://github.com/urukaisk-maker/reus-anime-project.git
-    cd reus-anime-project
+> Projecte personal de **Manuel Casimiro Carrasco** ([@urukaisk-maker](https://github.com/urukaisk-maker)), desenvolupador a Reus amb base operativa a Tarragona.
+> Més a [urukais.com](https://urukais.com) · El llibre obert a [libro.urukais.com](https://libro.urukais.com/).
 
-Levanta todo:
+---
 
-    sudo docker compose up --build
+## 🖼️ Vista prèvia
 
-Abre:
+| Reus · 2077 | Tarragona · 2077 |
+|:---:|:---:|
+| ![Plaça de Prim el 2077](frontend/public/img/futur/reus-2077-placa-prim.jpg) | ![Amfiteatre de Tarraco el 2077](frontend/public/img/futur/tarragona-2077-amfiteatre.jpg) |
+| **Plaça de Prim · Districte Zero** | **Amfiteatre de Tarraco · Arena de combat** |
+| ![Campanar de Sant Pere el 2075](frontend/public/img/futur/reus-2077-campanar.jpg) | ![Balcó del Mediterrani el 2077](frontend/public/img/futur/tarragona-2077-balco.jpg) |
+| **Campanar de Sant Pere · Nucli de dades** | **Balcó del Mediterrani · Mirador orbital** |
 
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:5000/api/data
+<sub>Totes les imatges del futur són generades amb IA i formen part de l'arxiu 2077 del projecte. Les zones "reals" conserven les fotografies originals del patrimoni.</sub>
 
-Parar:
+---
 
-    sudo docker compose down
+## ⚡ Funcionalitats
 
-Ver logs en vivo:
+| Mòdul | Què hi trobes |
+|---|---|
+| **Zones** | 10 llocs reals de Reus i Tarragona amb foto, nivell, poder, raresa (R / SR / SSR), recompensa i modal hologràfic. Cercador i filtre per ciutat. |
+| **Futur 2077** | 6 visions generades amb IA + línia temporal 2026 → 2077 + modal d'arxiu amb fitxa tècnica. |
+| **Missions** | 9 missions de desenvolupador amb dificultat, barra de progrés i recompensa. |
+| **Inventari** | 10 objectes llegendaris del Camp (vermut, avellana, Mulassa, Drac…) amb efecte i raresa. |
+| **Còdex** | 5 categories culturals desplegables (història, modernisme, gastronomia, festes, cultura popular) i 13 personatges històrics. |
+| **Mur** | Missatges públics amb àlies, cooldown de 20 s per IP, límit de 250 caràcters i sistema de *kudos* amb memòria local. |
+| **Portal de l'autor** | Botó **urukais.com** que obre una **finestra emergent centrada** (amb *fallback* a pestanya nova si el navegador la bloqueja). |
+| **Detalls** | CyberRain en canvas, HUD amb rellotge local, efectes de so amb Web Audio, ràdio synthwave opcional, disseny responsive i suport de `prefers-reduced-motion`. |
 
-    sudo docker compose logs -f
+---
+
+## 🧱 Stack
+
+| Capa | Tecnologia |
+|---|---|
+| Frontend | React 18 · Vite 5 · CSS propi (sense frameworks) |
+| Backend | Node.js 20 · Express 4 · persistència en JSON |
+| Infra | Docker · Docker Compose · Nginx (proxy `/api`) · GitHub Actions |
+| Tipografia | Orbitron · Rajdhani · JetBrains Mono |
+| Imatge | 6 il·lustracions generades amb IA (arxiu 2077) |
+
+---
+
+## 🚀 Arrencar en local
+
+### Opció A — Docker (recomanat)
+
+```bash
+git clone https://github.com/urukaisk-maker/reus-anime-project.git
+cd reus-anime-project
+docker compose up --build
+```
+
+| Servei | URL |
+|---|---|
+| Panell | http://localhost:3000 |
+| API | http://localhost:5000/api/data |
+| Salut | http://localhost:5000/health |
+
+```bash
+docker compose logs -f   # logs en directe
+docker compose down      # aturar
+```
+
+### Opció B — Node directe (desenvolupament)
+
+```bash
+# Terminal 1 · API
+cd backend
+npm install
+npm run dev          # http://localhost:5000
+
+# Terminal 2 · Frontend
+cd frontend
+npm install
+npm run dev          # http://localhost:5173 (proxy /api → 5000)
+```
 
 ---
 
 ## 📁 Estructura
 
-    reus-anime-project/
-    ├── backend/         Express + db.json + messages.json
-    ├── frontend/        React + Vite + Nginx
-    ├── docker-compose.yml
-    └── README.md
+```
+reus-anime-project/
+├── backend/
+│   ├── server.js              # API Express + validació + cooldown
+│   └── data/
+│       ├── db.json            # perfil, zones, missions, inventari, còdex, arxiu 2077
+│       └── messages.json      # mur públic (persistència)
+├── frontend/
+│   ├── index.html
+│   ├── public/img/            # fotos del patrimoni + /futur (6 imatges IA)
+│   └── src/
+│       ├── App.jsx            # estat, rutes internes i composició
+│       ├── config.js          # enllaços, accions i finestra emergent
+│       ├── components/        # TopNav, Hero, FutureVisions, Footer, mur, cards…
+│       ├── pages/             # Portfolio, Legal, 404
+│       ├── styles/cyberpunk.css
+│       └── utils/audio.js
+├── docker-compose.yml
+├── Dockerfile.koyeb
+└── .github/workflows/docker-build.yml
+```
 
 ---
 
 ## 🌐 API
 
-| Método | Endpoint | Descripción |
+| Mètode | Endpoint | Descripció |
 |---|---|---|
-| GET | /health | Estado del servicio |
-| GET | /api/data | Todos los datos |
-| GET | /api/locations/:id | Una zona |
-| GET | /api/categories | Categorías |
-| GET | /api/people | Personajes |
-| GET | /api/messages | Mensajes del muro |
-| POST | /api/messages | Enviar mensaje |
-| POST | /api/messages/:id/like | Dar kudo |
+| `GET` | `/health` | Estat, versió i uptime del servei |
+| `GET` | `/api/data` | Totes les dades del panell |
+| `GET` | `/api/locations/:id` | Una zona concreta |
+| `GET` | `/api/categories` | Categories del còdex |
+| `GET` | `/api/people` | Personatges històrics |
+| `GET` | `/api/future` | Arxiu 2077 (visions + línia temporal) |
+| `GET` | `/api/messages` | Missatges del mur |
+| `POST` | `/api/messages` | Enviar missatge (`author`, `text`) |
+| `POST` | `/api/messages/:id/like` | Donar un kudo |
+
+**Exemple**
+
+```bash
+curl http://localhost:5000/api/future | jq '.visions[0].name'
+# "Plaça de Prim · Districte Zero"
+
+curl -X POST http://localhost:5000/api/messages \
+  -H "Content-Type: application/json" \
+  -d '{"author":"urukais","text":"Visc a Reus i això és patrimoni digital."}'
+```
+
+> El backend aplica `trust proxy`, limit de 64 kB al body, validació de longitud, cooldown per IP i retorna 404 en JSON per a rutes d'API desconegudes.
+
+---
+
+## 🌆 Futur 2077 — el futur de Reus i Tarragona
+
+L'arxiu parteix del patrimoni real i l'estira cap al 2077 sense inventar-se una altra ciutat:
+
+| Any | Coordenada | Idea |
+|---|---|---|
+| 2077 | Plaça de Prim | L'estàtua de Prim és una projecció hologràfica; el vermut, sintètic; el mercat de dades, sota els porxos. |
+| 2075 | Campanar de Sant Pere | La torre allotja el nucli de dades del Camp i goteja codi per les façanes. |
+| 2071 | Mercat Central | Ferro i vidre intactes; etiquetes AR, robòtica de barra i calçots traçables. |
+| 2077 | Amfiteatre de Tarraco | Les grades romanes s'omplen per a combats hologràfics. |
+| 2077 | Balcó del Mediterrani | Granges verticals flotants, airships i una onada hologràfica de 30 metres. |
+| 2073 | Catedral de Tarragona | Vitralls hologràfics i un rosetó projectat des del campanar. |
+
+La línia temporal connecta el present (2026) amb aquestes visions: Xarxa Camp (2034), Vermut 2.0 (2045), Tarraco Vertical (2058) i Districte Zero (2077).
+
+> **Nota artística:** són simulacions generades amb IA, no plànols ni prediccions. El codi i el text són meus; les imatges existixen per fer visible el relat.
+
+---
+
+## 🎨 Sistema de disseny
+
+- **Paleta:** magenta `#ff2fa4`, cian `#22e6ff`, violeta `#8b5cf6`, llima `#c6ff4a` sobre negre violeta `#05030d`.
+- **Tipografia:** Orbitron per a display, Rajdhani per a text, JetBrains Mono per a HUD i dades.
+- **Components:** targetes amb vora de raresa, HUD amb *brackets*, modals amb revelat, bafarades de filtres, banner del llibre.
+- **Accessibilitat:** contrast alt, `focus-visible` a tots els controls, `aria-current` a la navegació, *skip link* i mode `prefers-reduced-motion`.
+- **Responsive:** 1180 / 1024 / 900 / 720 / 480 px, amb menú lateral al mòbil.
+
+---
+
+## 🐳 Desplegament
+
+```bash
+# Producció amb Compose
+docker compose up -d --build
+
+# Només imatges
+docker build -t reus-anime-backend ./backend
+docker build -t reus-anime-frontend ./frontend
+```
+
+- Nginx serveix el build de Vite i fa proxy de `/api` cap al backend (`BACKEND_PRIVATE_DOMAIN`).
+- `Dockerfile.koyeb` inclou el desplegament de la pila completa a Koyeb.
+- El workflow `Docker Build Check` valida `docker compose config` i construeix les imatges a cada push i PR.
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Redisseny 2.0 + navegació sticky + footer complet
+- [x] Finestra emergent del portal (urukais.com)
+- [x] Arxiu **Futur 2077** amb 6 visions i línia temporal
+- [ ] Comptes d'usuari i *kudos* persistents al servidor
+- [ ] Mapa interactiu real amb Leaflet sobre les coordenades
+- [ ] Versió en castellà i anglès del còdex
+- [ ] Tests E2E amb Playwright
 
 ---
 
 ## 👤 Autor
 
-Manuel Casimiro Carrasco · [@urukaisk-maker](https://github.com/urukaisk-maker)
+**Manuel Casimiro Carrasco** · *Urukais*
+Desenvolupador web · Reus, Tarragona (Catalunya)
 
-Hecho con cariño, código limpio y vermut desde Reus. 🐙
+[![Web](https://img.shields.io/badge/urukais.com-ff2fa4?style=flat-square&logo=googlechrome&logoColor=white)](https://urukais.com)
+[![Libro](https://img.shields.io/badge/El%20libro-22e6ff?style=flat-square&logo=gitbook&logoColor=white)](https://libro.urukais.com/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/urukaisk-maker)
+[![Email](https://img.shields.io/badge/Email-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:urukaisk@gmail.com)
+
+> *"No hago software para las masas: hago software para las personas."*
+
+---
+
+<div align="center">
+<sub>© 2026 Manuel Casimiro Carrasco · Tots els drets reservats. Les marques i noms citats pertanyen als seus titulars. Les imatges del futur són generades amb IA.</sub>
+</div>

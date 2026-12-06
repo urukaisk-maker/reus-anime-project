@@ -1,15 +1,17 @@
-export default function Stats({ locations, categories, people, messages }) {
+export default function Stats({ locations, categories, people, messages, visions = 0 }) {
   const stats = [
-    { label: "Zones", value: locations },
-    { label: "Categories", value: categories },
-    { label: "Personatges", value: people },
-    { label: "Missatges", value: messages }
+    { label: "Zones", value: locations, icon: "◉" },
+    { label: "Categories", value: categories, icon: "◆" },
+    { label: "Personatges", value: people, icon: "✦" },
+    { label: "Visions 2077", value: visions, icon: "◈" },
+    { label: "Missatges", value: messages, icon: "◐" }
   ];
   return (
-    <section className="stats">
+    <section className="stats" aria-label="Estadístiques del sector">
       {stats.map((s) => (
         <div key={s.label} className="stat">
-          <span className="stat-value">{String(s.value).padStart(2, "0")}</span>
+          <span className="stat-icon" aria-hidden="true">{s.icon}</span>
+          <span className="stat-value">{String(s.value ?? 0).padStart(2, "0")}</span>
           <span className="stat-label">{s.label}</span>
         </div>
       ))}

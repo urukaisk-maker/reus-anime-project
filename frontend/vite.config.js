@@ -6,6 +6,8 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
+    // Permet els hosts de preview (Arena / túnels) sense llistar-los un a un.
+    allowedHosts: true,
     proxy: {
       "/api": "http://localhost:5000"
     }
