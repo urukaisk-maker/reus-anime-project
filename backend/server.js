@@ -12,8 +12,11 @@ const MSG_FILE = path.join(__dirname, "data", "messages.json");
 const lastPost = new Map();
 const COOLDOWN_MS = 20_000;
 
+// Darrere de Nginx / Docker / Koyeb, perquè el cooldown per IP funcioni.
+app.set("trust proxy", 1);
+
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "64kb" }));
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, "utf-8"));
@@ -27,7 +30,9 @@ app.get("/health", (_req, res) => {
   res.json({
     status: "ok",
     service: "reus-anime-backend",
-    author: "Manuel Casimiro Carrasco"
+    version: "2.0.0",
+    author: "Manuel Casimiro Carrasco",
+    uptime: Math.round(process.uptime())
   });
 });
 
@@ -69,6 +74,16 @@ app.get("/api/people", (_req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Error leyendo gente." });
+  }
+});
+
+app.get("/api/future", (_req, res) => {
+  try {
+    const data = readJson(DATA_FILE);
+    res.json(data.future || { intro: "", visions: [], timeline: [] });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Error llegint l'arxiu 2077." });
   }
 });
 
@@ -142,7 +157,13 @@ app.post("/api/messages/:id/like", (req, res) => {
   }
 });
 
+// 404 en JSON per a rutes d'API desconegudes (la resta les resol Nginx / Vite).
+app.use("/api", (_req, res) => {
+  res.status(404).json({ error: "Ruta d'API no trobada." });
+});
+
 app.listen(PORT, () => {
-  console.log(`Backend Reus Anime escuchando en http://localhost:${PORT}`);
-  console.log("Autor: Manuel Casimiro Carrasco");
+  console.log(`Backend Reus Anime 2077 escoltant a http://localhost:${PORT}`);
+  console.log(`Salut: http://localhost:${PORT}/health`);
+  console.log("Autor: Manuel Casimiro Carrasco · @urukaisk-maker");
 });

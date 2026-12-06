@@ -6,7 +6,7 @@ export default function MusicToggle() {
 
   useEffect(() => {
     if (on && !audioRef.current) {
-      // Radio streaming lofi synthwave libre
+      // Radio streaming lofi synthwave lliure
       const a = new Audio("https://streams.ilovemusic.de/iloveradio17.mp3");
       a.loop = true;
       a.volume = 0.25;
@@ -30,10 +30,11 @@ export default function MusicToggle() {
       className={`music-toggle ${on ? "on" : ""}`}
       onClick={() => setOn((v) => !v)}
       aria-label={on ? "Silenciar música" : "Activar música"}
+      aria-pressed={on}
       title={on ? "Silenciar música" : "Activar música synthwave"}
     >
-      <span className="music-icon">{on ? "🔊" : "🔇"}</span>
-      <span className="music-label">{on ? "MUSIC ON" : "MUSIC OFF"}</span>
+      <span className="music-icon" aria-hidden="true">{on ? "🔊" : "🔇"}</span>
+      <span className="music-label">{on ? "ON" : "OFF"}</span>
     </button>
   );
 }

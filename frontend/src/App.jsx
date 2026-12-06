@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import TopNav from "./components/TopNav.jsx";
 import Hero from "./components/Hero.jsx";
 import Stats from "./components/Stats.jsx";
 import Ticker from "./components/Ticker.jsx";
@@ -11,19 +12,14 @@ import Inventory from "./components/Inventory.jsx";
 import Categories from "./components/Categories.jsx";
 import People from "./components/People.jsx";
 import MessagesWall from "./components/MessagesWall.jsx";
+import FutureVisions from "./components/FutureVisions.jsx";
+import BookBanner from "./components/BookBanner.jsx";
 import CyberRain from "./components/CyberRain.jsx";
-import MusicToggle from "./components/MusicToggle.jsx";
 import Portfolio from "./pages/Portfolio.jsx";
 import Legal from "./pages/Legal.jsx";
+import NotFound from "./pages/NotFound.jsx";
+import { NAV_TABS, openPopup } from "./config.js";
 import { playClick } from "./utils/audio.js";
-
-const TABS = [
-  { id: "zones", label: "Zones" },
-  { id: "missions", label: "Missions" },
-  { id: "inventory", label: "Inventory" },
-  { id: "codex", label: "Codex" },
-  { id: "wall", label: "Mur" }
-];
 
 export default function App() {
   const [data, setData] = useState(null);
@@ -32,23 +28,47 @@ export default function App() {
   const [page, setPage] = useState(null);
   const [msgCount, setMsgCount] = useState(0);
   const [selected, setSelected] = useState(null);
+  const panelRef = useRef(null);
+  const firstRender = useRef(true);
 
   useEffect(() => {
-    fetch("/api/data").then((r) => {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    }).then(setData).catch((e) => setError(e.message));
+    fetch("/api/data")
+      .then((r) => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(setData)
+      .catch((e) => setError(e.message));
   }, []);
 
   useEffect(() => {
-    fetch("/api/messages").then((r) => r.json())
+    fetch("/api/messages")
+      .then((r) => r.json())
       .then((m) => setMsgCount(Array.isArray(m) ? m.length : 0))
       .catch(() => {});
   }, [tab]);
 
   useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    const target = page ? document.querySelector(".page-top") : panelRef.current;
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [page, tab]);
+
+  function goTab(id) {
+    playClick();
+    setPage(null);
+    setTab(id);
+  }
+
+  function goHome() {
+    playClick();
+    setPage(null);
+    setTab("zones");
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [page]);
+  }
 
   function openPage(id) {
     playClick();
@@ -60,65 +80,124 @@ export default function App() {
     setPage(id);
   }
 
-  function changeTab(id) {
+  function openPortal(url, options) {
     playClick();
-    setTab(id);
+    openPopup(url, "urukais-portal", options);
   }
 
-  function openCard(loc) {
-    setSelected(loc);
-  }
+  const visions = data?.future?.visions || [];
 
-  function closeCard() {
-    setSelected(null);
-  }
-
-  if (error) return <div className="app"><CyberRain /><div className="state state-error"><span className="state-label">ERROR</span><p>{error}</p></div></div>;
-  if (!data) return <div className="app"><CyberRain /><div className="state state-loading"><span className="state-label">CARGANDO</span><div className="loader" /></div></div>;
-
-  return (
+  const shell = (children) => (
     <div className="app">
+      <a className="skip-link" href="#panell">Saltar al contingut</a>
       <CyberRain />
-      <MusicToggle />
+      <TopNav
+        tabs={NAV_TABS}
+        active={tab}
+        page={page}
+        onTab={goTab}
+        onHome={goHome}
+        onPortal={() => openPortal("https://urukais.com")}
+      />
+      <div className="shell">{children}</div>
+    </div>
+  );
 
-      {selected && <CardModal loc={selected} onClose={closeCard} />}
+  if (error) {
+    return shell(
+      <div className="state state-error">
+        <span className="state-label">ERROR DE CONNEXIÓ</span>
+        <p>No s'ha pogut carregar el sector ({error}).</p>
+        <p className="state-hint">Comprova que el backend escolta al port 5000 o aixeca Docker.</p>
+        <button type="button" className="cta cta-primary" onClick={() => window.location.reload()}>
+          Reintentar
+        </button>
+      </div>
+    );
+  }
+
+  if (!data) {
+    return shell(
+      <div className="state">
+        <span className="state-label">DESCOMPRIMINT SECTOR</span>
+        <div className="loader" />
+        <p className="state-hint">Carregant zones, missions i l'arxiu 2077…</p>
+      </div>
+    );
+  }
+
+  return shell(
+    <>
+      {selected && <CardModal loc={selected} onClose={() => setSelected(null)} />}
 
       {page ? (
         <>
-          <button className="back-btn" onClick={() => openPage("demo")}>← Tornar al panell</button>
+          <div className="page-top">
+            <button type="button" className="back-btn" onClick={() => openPage("demo")}>
+              ← Tornar al panell
+            </button>
+          </div>
           {page === "portfolio" && <Portfolio />}
           {page === "legal" && <Legal type="aviso" />}
           {page === "privacidad" && <Legal type="privacidad" />}
-          <Footer profile={data.profile} onNavigate={openPage} />
+          {!["portfolio", "legal", "privacidad"].includes(page) && <NotFound />}
         </>
       ) : (
         <>
-          <Hero profile={data.profile} onNavigate={openPage} />
+          <Hero
+            profile={data.profile}
+            onNavigate={openPage}
+            onPortal={openPortal}
+            visions={visions.length}
+          />
           <Ticker />
           <Stats
             locations={(data.locations || []).length}
             categories={(data.categories || []).length}
             people={(data.people || []).length}
             messages={msgCount}
+            visions={visions.length}
           />
-          <Tabs tabs={TABS} active={tab} onChange={changeTab} />
 
-          <main className="content">
-            {tab === "zones" && <ZonesGrid locations={data.locations} onOpen={openCard} />}
-            {tab === "missions" && <Missions missions={data.missions || []} />}
-            {tab === "inventory" && <Inventory items={data.items || []} />}
-            {tab === "codex" && (
-              <>
-                <Categories categories={data.categories || []} />
-                <People people={data.people || []} />
-              </>
-            )}
-            {tab === "wall" && <MessagesWall />}
-          </main>
+          <section className="panel" id="panell" ref={panelRef}>
+            <div className="panel-head">
+              <p className="panel-kicker">// CONSOLA DEL SECTOR</p>
+              <h2 className="panel-title">Tria la teva ruta</h2>
+              <p className="panel-desc">
+                Zones reals del Camp de Tarragona, missions de desenvolupador, inventari
+                llegendari, còdex cultural i un arxiu del futur.
+              </p>
+            </div>
 
-          <Footer profile={data.profile} onNavigate={openPage} />
+            <Tabs tabs={NAV_TABS} active={tab} onChange={goTab} />
+
+            <main className="content">
+              {tab === "zones" && <ZonesGrid locations={data.locations} onOpen={setSelected} />}
+              {tab === "future" && <FutureVisions future={data.future} />}
+              {tab === "missions" && <Missions missions={data.missions || []} />}
+              {tab === "inventory" && <Inventory items={data.items || []} />}
+              {tab === "codex" && (
+                <>
+                  <Categories categories={data.categories || []} />
+                  <People people={data.people || []} />
+                </>
+              )}
+              {tab === "wall" && <MessagesWall />}
+            </main>
+          </section>
+
+          <BookBanner onPortal={openPortal} />
         </>
       )}
-    </div>
+
+      <Footer
+        profile={data.profile}
+        tabs={NAV_TABS}
+        activeTab={page ? null : tab}
+        onTab={goTab}
+        onNavigate={openPage}
+        onPortal={openPortal}
+      />
+    </>
   );
 }
