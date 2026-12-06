@@ -3,6 +3,12 @@
 // Un sol lloc per a enllaços, accions i la finestra emergent del portal.
 // ---------------------------------------------------------------------------
 
+// Si el backend viu en un altre domini (Koyeb, Render...), defineix VITE_API_URL.
+// Buit = mateix origen (Nginx fa proxy de /api al backend).
+export const API_BASE = (import.meta.env?.VITE_API_URL || "").replace(/\/$/, "");
+
+export const apiUrl = (path) => `${API_BASE}${path}`;
+
 export const SITE = {
   author: "Manuel Casimiro Carrasco",
   alias: "urukaisk-maker",
@@ -13,7 +19,7 @@ export const SITE = {
   repo: "https://github.com/urukaisk-maker/reus-anime-project",
   portfolio: "https://urukais-portafolio.vercel.app/",
   location: "Reus · Tarragona · Catalunya",
-  version: "2.0.1"
+  version: "2.1.0"
 };
 
 // Si un enllaç no porta `kind`, l'endevinem pel text.

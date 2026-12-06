@@ -18,7 +18,8 @@ import CyberRain from "./components/CyberRain.jsx";
 import Portfolio from "./pages/Portfolio.jsx";
 import Legal from "./pages/Legal.jsx";
 import NotFound from "./pages/NotFound.jsx";
-import { NAV_TABS, SITE } from "./config.js";
+import { NAV_TABS, SITE, apiUrl } from "./config.js";
+import snapshot from "./data/snapshot.json";
 import { playClick } from "./utils/audio.js";
 
 export default function App() {
@@ -28,6 +29,8 @@ export default function App() {
   const [page, setPage] = useState(null);
   const [msgCount, setMsgCount] = useState(0);
   const [selected, setSelected] = useState(null);
+  // "api" si respon el backend; "snapshot" si tirem de les dades del build.
+  const [dataSource, setDataSource] = useState("api");
   const panelRef = useRef(null);
   const firstRender = useRef(true);
 
@@ -36,20 +39,28 @@ export default function App() {
       `%c REUS // TARRAGONA · v${SITE.version} `,
       "background:linear-gradient(90deg,#22e6ff,#ff2fa4);color:#05030d;font-weight:700;padding:2px 6px;border-radius:4px"
     );
-    fetch("/api/data")
+    fetch(apiUrl("/api/data"))
       .then((r) => {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       })
-      .then(setData)
-      .catch((e) => setError(e.message));
+      .then((d) => {
+        setData(d);
+        setDataSource("api");
+      })
+      .catch((e) => {
+        // Sense backend (Vercel, offline): dades del snapshot generat al build.
+        console.warn("[2077] API no disponible, es fa servir el snapshot:", e.message);
+        setData(snapshot);
+        setDataSource("snapshot");
+      });
   }, []);
 
   useEffect(() => {
-    fetch("/api/messages")
+    fetch(apiUrl("/api/messages"))
       .then((r) => r.json())
       .then((m) => setMsgCount(Array.isArray(m) ? m.length : 0))
-      .catch(() => {});
+      .catch(() => setMsgCount(0));
   }, [tab]);
 
   useEffect(() => {
@@ -105,7 +116,7 @@ export default function App() {
     </div>
   );
 
-  if (error) {
+  if (error && !data) {
     return shell(
       <div className="state state-error">
         <span className="state-label">ERROR DE CONNEXIÓ</span>
@@ -197,6 +208,7 @@ export default function App() {
         activeTab={page ? null : tab}
         onTab={goTab}
         onNavigate={openPage}
+        dataSource={dataSource}
       />
     </>
   );

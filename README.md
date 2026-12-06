@@ -77,19 +77,47 @@ La novetat de la versió **2.0** és **Futur 2077**: sis imatges generades amb I
 ```bash
 git clone https://github.com/urukaisk-maker/reus-anime-project.git
 cd reus-anime-project
-docker compose up --build
+sudo docker compose up -d --build
 ```
 
-| Servei | URL |
-|---|---|
-| Panell | http://localhost:3000 |
-| API | http://localhost:5000/api/data |
-| Salut | http://localhost:5000/health |
+| Servei | URL per defecte | Canviar el port |
+|---|---|---|
+| Panell | http://localhost:3080 | `FRONTEND_PORT=3000 docker compose up` |
+| API | http://localhost:5000/api/data | `BACKEND_PORT=5050 docker compose up` |
+| Salut | http://localhost:5000/health | — |
 
 ```bash
 docker compose logs -f   # logs en directe
 docker compose down      # aturar
 ```
+
+O amb les dreceres del repo (`make help` per veure-les totes):
+
+```bash
+make up        # arrenca en segon pla i et diu el port exacte
+make logs
+make down
+make doctor    # diagnòstic: ports, versions, API
+```
+
+> **Important:** `docker compose up` sense `-d` deixa els contenidors en primer pla.
+> Si tanques la terminal o fas `Ctrl+C`, **s'aturen**. Fes servir `-d` (o `make up`).
+
+> **Per què el 3080 i no el 3000?** Perquè el 3000 és el port més disputat: si hi tens
+> qualsevol altra app (Pardo Agenda, un dashboard, un `npm run dev`…), el contenidor no
+> pot publicar-hi i sembla que "no funcioni".
+>
+> Pots canviar-lo quan vulguis:
+>
+> ```bash
+> FRONTEND_PORT=4000 docker compose up --build   # → http://localhost:4000
+> ```
+>
+> O deixar-lo fixat en un `.env` al costat del `docker-compose.yml`:
+>
+> ```bash
+> echo "FRONTEND_PORT=4000" >> .env
+> ```
 
 ### Opció B — Node directe (desenvolupament)
 
@@ -191,6 +219,43 @@ La línia temporal connecta el present (2026) amb aquestes visions: Xarxa Camp (
 
 ---
 
+## 🩺 Doctor (saber en quin port es veu)
+
+Si no saps si el panell està aixecat, en quin port o si és la versió nova:
+
+```bash
+bash scripts/doctor.sh
+```
+
+Comprova `.env`, contenidors, ports publicats (`docker port`), tots els candidats
+(3000, 3080, 5173, 8080), la versió real del panell a cada URL i la salut de l'API.
+Et diu exactament quina URL obrir.
+
+---
+
+## 🧯 Problemes habituals
+
+| Símptoma | Causa | Solució |
+|---|---|---|
+| A `localhost:3000` surt **una altra aplicació** (una agenda, un dashboard…) | Un altre projecte ocupa el port 3000 | Obre el **3080** (port per defecte del projecte) o para l'altre projecte (`docker ps`, `docker stop <nom>`) |
+| Segueixo veient el disseny antic, el footer vell o sense imatges | Bundle JS en caché o imatge Docker antiga | `docker compose down && docker compose up --build --force-recreate` + **Ctrl+Shift+R** |
+| Els enllaços `urukais.com` / `El llibre` no fan res | Versió antiga del JS carregada | `curl -s localhost:3080/ -o /tmp/p.html && grep app-version /tmp/p.html` → ha de dir `2.0.1` |
+| Les imatges del 2077 donen 404 | Build antic sense `public/img/futur` | Reconstrueix la imatge del frontend (`--build` sense caché: `docker compose build --no-cache frontend`) |
+| Tanco la terminal i el panell deixa de respondre | `docker compose up` en **primer pla**: `Ctrl+C` atura els contenidors | Arrenca en segon pla: `sudo docker compose up -d --build` (o `make up`) |
+| `permission denied ... unix:///var/run/docker.sock` | El teu usuari no pot parlar amb el dimoni de Docker | Prefixa `sudo` (`sudo docker compose ps`) o afegeix-te al grup: `sudo usermod -aG docker $USER` i torna a entrar a la sessió |
+| `docker compose ps` surt buit | No hi ha contenidors aixecats | `sudo docker compose up -d --build` i després `sudo docker port reus-anime-frontend` |
+| El mur diu *Error de connexió* | El backend no escolta o Nginx no el troba | `curl localhost:5000/health` i `docker compose logs backend` |
+| El cooldown del mur no funciona darrere de proxy | Cal confiar en el proxy | Ja configurat: `app.set("trust proxy", 1)` |
+
+**Saber quin projecte ocupa un port**
+
+```bash
+sudo ss -lptn 'sport = :3000'      # canvia el port que vulguis comprovar
+docker ps --format '{{.Names}}\t{{.Ports}}'
+```
+
+---
+
 ## 🐳 Desplegament
 
 ```bash
@@ -208,11 +273,46 @@ docker build -t reus-anime-frontend ./frontend
 
 ---
 
+### ▲ Vercel (panell estàtic)
+
+El panell es pot publicar com a web estàtica: les dades viatgen al build.
+
+- `scripts/sync-data.mjs` copia `backend/data/db.json` a `frontend/src/data/snapshot.json`
+  (s'executa sol amb `prebuild`).
+- Si `/api/data` no respon, l'app fa servir el snapshot: **zones, futur 2077, missions,
+  inventari i còdex funcionen igual**. El mur queda en **mode lectura** i ho explica.
+- El peu mostra l'origen: `DADES: API` o `DADES: SNAPSHOT`.
+
+Configuració del projecte a Vercel:
+
+| Camp | Valor |
+|---|---|
+| Root Directory | `frontend` |
+| Framework | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+
+Si el backend viu en un altre host (Koyeb, Render, un VPS…), defineix la variable i
+redeploya; el mur i els kudos tornaran a funcionar:
+
+```bash
+VITE_API_URL=https://el-teu-backend.example.com
+```
+
+Regenerar el snapshot a mà:
+
+```bash
+node scripts/sync-data.mjs   # o: cd frontend && npm run sync:data
+```
+
+---
+
 ## 🗺️ Roadmap
 
 - [x] Redisseny 2.0 + navegació sticky + footer complet
 - [x] Finestra emergent del portal (urukais.com)
 - [x] Arxiu **Futur 2077** amb 6 visions i línia temporal
+- [x] Desplegament estàtic a Vercel amb snapshot de dades
 - [ ] Comptes d'usuari i *kudos* persistents al servidor
 - [ ] Mapa interactiu real amb Leaflet sobre les coordenades
 - [ ] Versió en castellà i anglès del còdex

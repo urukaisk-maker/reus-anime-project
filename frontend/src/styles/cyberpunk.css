@@ -2007,6 +2007,20 @@ code {
   cursor: not-allowed;
 }
 
+.wall-offline {
+  margin-bottom: 1.1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(255, 179, 71, 0.4);
+  border-left: 3px solid var(--neon-amber);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 179, 71, 0.06);
+  color: #ffe3bd;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.wall-offline strong { color: var(--neon-amber); }
+
 .wall-error {
   color: #ff7a92;
   font-size: 0.82rem;

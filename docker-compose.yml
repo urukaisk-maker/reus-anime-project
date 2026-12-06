@@ -3,7 +3,8 @@ services:
     build: ./backend
     container_name: reus-anime-backend
     ports:
-      - "5000:5000"
+      # Es pot canviar sense tocar el fitxer: BACKEND_PORT=5050 docker compose up
+      - "${BACKEND_PORT:-5000}:5000"
     restart: unless-stopped
     networks:
       - reus-net
@@ -12,7 +13,9 @@ services:
     build: ./frontend
     container_name: reus-anime-frontend
     ports:
-      - "3000:80"
+      # 3080 per defecte: el 3000 sol estar ocupat per altres projectes.
+      # Es pot canviar:  FRONTEND_PORT=3000 docker compose up
+      - "${FRONTEND_PORT:-3080}:80"
     depends_on:
       - backend
     restart: unless-stopped

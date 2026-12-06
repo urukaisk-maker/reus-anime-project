@@ -3,6 +3,8 @@ const cors = require("cors");
 const path = require("path");
 const fs = require("fs");
 
+const pkg = require("./package.json");
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -30,7 +32,7 @@ app.get("/health", (_req, res) => {
   res.json({
     status: "ok",
     service: "reus-anime-backend",
-    version: "2.0.0",
+    version: pkg.version,
     author: "Manuel Casimiro Carrasco",
     uptime: Math.round(process.uptime())
   });
