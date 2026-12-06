@@ -91,6 +91,18 @@ docker compose logs -f   # logs en directe
 docker compose down      # aturar
 ```
 
+O amb les dreceres del repo (`make help` per veure-les totes):
+
+```bash
+make up        # arrenca en segon pla i et diu el port exacte
+make logs
+make down
+make doctor    # diagnòstic: ports, versions, API
+```
+
+> **Important:** `docker compose up` sense `-d` deixa els contenidors en primer pla.
+> Si tanques la terminal o fas `Ctrl+C`, **s'aturen**. Fes servir `-d` (o `make up`).
+
 > **El port 3000 està ocupat?** Molt habitual si tens altres projectes (Pardo Agenda, etc.).
 > Arrenca amb un altre port i llestos:
 >
@@ -227,6 +239,9 @@ Et diu exactament quina URL obrir.
 | Segueixo veient el disseny antic, el footer vell o sense imatges | Bundle JS en caché o imatge Docker antiga | `docker compose down && docker compose up --build --force-recreate` + **Ctrl+Shift+R** |
 | Els enllaços `urukais.com` / `El llibre` no fan res | Versió antiga del JS carregada | `curl -s localhost:3000/ -o /tmp/p.html && grep app-version /tmp/p.html` → ha de dir `2.0.1` |
 | Les imatges del 2077 donen 404 | Build antic sense `public/img/futur` | Reconstrueix la imatge del frontend (`--build` sense caché: `docker compose build --no-cache frontend`) |
+| Tanco la terminal i el panell deixa de respondre | `docker compose up` en **primer pla**: `Ctrl+C` atura els contenidors | Arrenca en segon pla: `sudo docker compose up -d --build` (o `make up`) |
+| `permission denied ... unix:///var/run/docker.sock` | El teu usuari no pot parlar amb el dimoni de Docker | Prefixa `sudo` (`sudo docker compose ps`) o afegeix-te al grup: `sudo usermod -aG docker $USER` i torna a entrar a la sessió |
+| `docker compose ps` surt buit | No hi ha contenidors aixecats | `sudo docker compose up -d --build` i després `sudo docker port reus-anime-frontend` |
 | El mur diu *Error de connexió* | El backend no escolta o Nginx no el troba | `curl localhost:5000/health` i `docker compose logs backend` |
 | El cooldown del mur no funciona darrere de proxy | Cal confiar en el proxy | Ja configurat: `app.set("trust proxy", 1)` |
 

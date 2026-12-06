@@ -31,23 +31,45 @@ FRONT_PORT="${FRONTEND_PORT:-3000}"
 BACK_PORT="${BACKEND_PORT:-5000}"
 
 # ---------------------------------------------------------------- docker
-if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
+DOCKER=""
+if command -v docker >/dev/null 2>&1; then
+  if docker info >/dev/null 2>&1; then
+    DOCKER="docker"
+  elif sudo -n docker info >/dev/null 2>&1; then
+    DOCKER="sudo docker"
+    warn "docker necessita sudo en aquest equip (socket de root); s'usa 'sudo docker'"
+  fi
+fi
+
+if [ -n "$DOCKER" ] && $DOCKER compose version >/dev/null 2>&1; then
   bold "· Docker"
-  docker compose ps 2>/dev/null | sed 's/^/  /' || warn "no s'ha pogut llegir docker compose ps"
+  PS_OUT="$($DOCKER compose ps 2>/dev/null || true)"
+  if [ -z "$(printf '%s' "$PS_OUT" | tail -n +2)" ]; then
+    warn "cap contenidor del projecte en marxa"
+    echo "    arrenca'ls en segon pla (sobreviuen al fet de tancar la terminal):"
+    echo "      sudo docker compose up -d --build"
+  else
+    printf '%s\n' "$PS_OUT" | sed 's/^/  /'
+  fi
   echo
-  MAPPING="$(docker port reus-anime-frontend 2>/dev/null || true)"
+
+  MAPPING="$($DOCKER port reus-anime-frontend 2>/dev/null || true)"
   if [ -n "$MAPPING" ]; then
-    ok "frontend publicat a: $MAPPING"
+    ok "frontend publicat a: $(printf '%s' "$MAPPING" | tr '\n' ' ')"
     DOCKER_FRONT_PORT="$(printf '%s' "$MAPPING" | head -1 | sed -E 's/.*:([0-9]+)$/\1/')"
     [ -n "${DOCKER_FRONT_PORT:-}" ] && FRONT_PORT="$DOCKER_FRONT_PORT"
   else
-    warn "el contenidor reus-anime-frontend no està publicant cap port (està aturat?)"
+    warn "el contenidor reus-anime-frontend no publica cap port (aturat o mai creat)"
   fi
   echo
-  B_MAPPING="$(docker port reus-anime-backend 2>/dev/null || true)"
-  [ -n "$B_MAPPING" ] && ok "backend publicat a: $B_MAPPING"
+  B_MAPPING="$($DOCKER port reus-anime-backend 2>/dev/null || true)"
+  if [ -n "$B_MAPPING" ]; then
+    ok "backend publicat a: $(printf '%s' "$B_MAPPING" | tr '\n' ' ')"
+    DOCKER_BACK_PORT="$(printf '%s' "$B_MAPPING" | head -1 | sed -E 's/.*:([0-9]+)$/\1/')"
+    [ -n "${DOCKER_BACK_PORT:-}" ] && BACK_PORT="$DOCKER_BACK_PORT"
+  fi
 else
-  warn "Docker no disponible: es comprovaran només servidors Node/Vite"
+  warn "Docker no disponible o sense permisos: es comprovaran només servidors Node/Vite"
 fi
 echo
 
