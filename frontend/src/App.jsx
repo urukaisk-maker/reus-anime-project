@@ -39,7 +39,11 @@ export default function App() {
       `%c REUS // TARRAGONA · v${SITE.version} `,
       "background:linear-gradient(90deg,#22e6ff,#ff2fa4);color:#05030d;font-weight:700;padding:2px 6px;border-radius:4px"
     );
-    fetch(apiUrl("/api/data"))
+    // Si l'API no respon en 5s (host adormit, xarxa lenta), tirem del snapshot.
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+
+    fetch(apiUrl("/api/data"), { signal: ctrl.signal })
       .then((r) => {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
@@ -53,14 +57,18 @@ export default function App() {
         console.warn("[2077] API no disponible, es fa servir el snapshot:", e.message);
         setData(snapshot);
         setDataSource("snapshot");
-      });
+      })
+      .finally(() => clearTimeout(timer));
   }, []);
 
   useEffect(() => {
-    fetch(apiUrl("/api/messages"))
-      .then((r) => r.json())
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    fetch(apiUrl("/api/messages"), { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : []))
       .then((m) => setMsgCount(Array.isArray(m) ? m.length : 0))
-      .catch(() => setMsgCount(0));
+      .catch(() => setMsgCount(0))
+      .finally(() => clearTimeout(timer));
   }, [tab]);
 
   useEffect(() => {
