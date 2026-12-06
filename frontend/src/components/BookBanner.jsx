@@ -1,7 +1,6 @@
-import { SITE } from "../config.js";
-import { playClick } from "../utils/audio.js";
+import { SITE, popupClick } from "../config.js";
 
-export default function BookBanner({ onPortal }) {
+export default function BookBanner() {
   return (
     <section className="book-banner" aria-label="El llibre del desenvolupador web">
       <div className="book-banner-glow" aria-hidden="true" />
@@ -22,26 +21,24 @@ export default function BookBanner({ onPortal }) {
           <span><strong>32</strong> diagrames</span>
         </div>
         <div className="book-actions">
-          <button
-            type="button"
+          <a
             className="cta cta-primary"
-            onClick={() => {
-              playClick();
-              onPortal(SITE.book, { width: 1200, height: 820 });
-            }}
+            href={SITE.book}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => popupClick(e, SITE.book, { width: 1200, height: 820 })}
           >
             Obrir el llibre ↗
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
             className="cta-ghost"
-            onClick={() => {
-              playClick();
-              onPortal(SITE.website);
-            }}
+            href={SITE.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => popupClick(e, SITE.website)}
           >
-            urukais.com
-          </button>
+            urukais.com ↗
+          </a>
         </div>
       </div>
       <div className="book-banner-visual" aria-hidden="true">

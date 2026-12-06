@@ -4,11 +4,27 @@ server {
   root /usr/share/nginx/html;
   index index.html;
 
+  # L'HTML no s'ha de cachejar mai: si no, el navegador es queda amb el
+  # bundle antic encara que hi hagi una versió nova desplegada.
+  location = /index.html {
+    add_header Cache-Control "no-store, no-cache, must-revalidate" always;
+    add_header Pragma "no-cache" always;
+    expires 0;
+  }
+
+  # Els assets porten hash al nom: es poden cachejar per sempre.
+  location /assets/ {
+    add_header Cache-Control "public, max-age=31536000, immutable" always;
+    try_files $uri =404;
+  }
+
   location /api/ {
     proxy_pass http://${BACKEND_PRIVATE_DOMAIN}:5000/api/;
     proxy_http_version 1.1;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
   }
 
   location / {

@@ -408,6 +408,7 @@ code {
 .portal-btn {
   position: relative;
   display: inline-flex;
+  text-decoration: none;
   align-items: center;
   gap: 0.45rem;
   padding: 0.52rem 0.9rem;
@@ -766,6 +767,10 @@ code {
 }
 
 .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
   font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 600;
@@ -777,6 +782,8 @@ code {
   border: 1px solid transparent;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
+
+.cta:visited { text-decoration: none; }
 
 .cta-primary {
   color: #0a0413;
@@ -803,6 +810,10 @@ code {
 }
 
 .cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-decoration: none;
   background: transparent;
   border: 0;
   padding: 0.3rem 0;
@@ -953,6 +964,8 @@ code {
   width: 100%;
   margin-top: 0.9rem;
   display: flex;
+  text-decoration: none;
+  color: var(--text);
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
