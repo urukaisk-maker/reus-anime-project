@@ -1,0 +1,20 @@
+# Blueprint de Render per a l'API del projecte (backend Express).
+# Render → New → Blueprint → connecta aquest repo.
+services:
+  - type: web
+    name: reus-anime-api
+    runtime: docker
+    # Pla gratuït: el disc és efímer, així que els missatges es reinicien
+    # en cada desplegue. Per fer-los persistents: afegeix un Disk muntat a
+    # /var/data (pla de pagament) i defineix DATA_DIR=/var/data.
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 10000
+      # Domini del frontend a Vercel (per CORS). Substitueix-lo pel teu.
+      - key: ALLOWED_ORIGINS
+        sync: false
