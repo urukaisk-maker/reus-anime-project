@@ -317,6 +317,49 @@ node scripts/sync-data.mjs   # o: cd frontend && npm run sync:data
 
 ---
 
+## 🔌 Backend extern (muro actiu)
+
+El desplegament estàtic deixa el mur en mode lectura. Perquè torni a funcionar,
+allotja l'Express en un contenidor i apunta-hi el frontend.
+
+### Variables del backend
+
+| Variable | Per a què | Exemple |
+|---|---|---|
+| `PORT` | Port del servei | `10000` (Render) / el que injecti l'host |
+| `DATA_DIR` | On es desen els missatges | `/var/data` (volum muntat) |
+| `ALLOWED_ORIGINS` | Dominis amb CORS permès | `https://reus-anime-project.vercel.app` |
+
+Si `DATA_DIR` no té cap `db.json`, l'API llegeix el que ve dins de la imatge;
+els missatges sempre van al volum.
+
+### Render (ràpid)
+
+1. Substitueix el domini a `render.yaml` (`ALLOWED_ORIGINS`) o defineix-lo al panell.
+2. Render → **New → Blueprint** → connecta el repo → **Apply**.
+3. Quan acabi, copia la URL (`https://reus-anime-api.onrender.com`).
+
+> Al pla gratuït el disc és efímer: els missatges es reinicien en cada desplegue.
+> Per persistència, afegeix un **Disk** a `/var/data` i `DATA_DIR=/var/data`.
+
+### Koyeb
+
+`Dockerfile.koyeb` + `backend/Dockerfile` ja estan preparats: crea un servei Docker
+amb context `backend`, port `5000`, health check `/health` i les mateixes variables.
+
+### Connectar el frontend
+
+A Vercel → *Project → Settings → Environment Variables*:
+
+```bash
+VITE_API_URL=https://reus-anime-api.onrender.com
+```
+
+Redeploya. El peu passarà a `DADES: API`, el mur acceptarà missatges i els kudos
+funcionaran. Sense aquesta variable, tot segueix funcionant amb el snapshot.
+
+---
+
 ## 🗺️ Roadmap
 
 - [x] Redisseny 2.0 + navegació sticky + footer complet
