@@ -80,16 +80,30 @@ cd reus-anime-project
 docker compose up --build
 ```
 
-| Servei | URL |
-|---|---|
-| Panell | http://localhost:3000 |
-| API | http://localhost:5000/api/data |
-| Salut | http://localhost:5000/health |
+| Servei | URL per defecte | Canviar el port |
+|---|---|---|
+| Panell | http://localhost:3000 | `FRONTEND_PORT=3080 docker compose up` |
+| API | http://localhost:5000/api/data | `BACKEND_PORT=5050 docker compose up` |
+| Salut | http://localhost:5000/health | — |
 
 ```bash
 docker compose logs -f   # logs en directe
 docker compose down      # aturar
 ```
+
+> **El port 3000 està ocupat?** Molt habitual si tens altres projectes (Pardo Agenda, etc.).
+> Arrenca amb un altre port i llestos:
+>
+> ```bash
+> FRONTEND_PORT=3080 docker compose up --build
+> # → http://localhost:3080
+> ```
+>
+> Pots deixar-ho fixat en un `.env` al costat del `docker-compose.yml`:
+>
+> ```bash
+> echo "FRONTEND_PORT=3080" >> .env
+> ```
 
 ### Opció B — Node directe (desenvolupament)
 
@@ -188,6 +202,26 @@ La línia temporal connecta el present (2026) amb aquestes visions: Xarxa Camp (
 - **Components:** targetes amb vora de raresa, HUD amb *brackets*, modals amb revelat, bafarades de filtres, banner del llibre.
 - **Accessibilitat:** contrast alt, `focus-visible` a tots els controls, `aria-current` a la navegació, *skip link* i mode `prefers-reduced-motion`.
 - **Responsive:** 1180 / 1024 / 900 / 720 / 480 px, amb menú lateral al mòbil.
+
+---
+
+## 🧯 Problemes habituals
+
+| Símptoma | Causa | Solució |
+|---|---|---|
+| A `localhost:3000` surt **una altra aplicació** (una agenda, un dashboard…) | Un altre projecte ocupa el port 3000; el contenidor del 2077 no ha arrencat | `FRONTEND_PORT=3080 docker compose up --build` o atura l'altre projecte (`docker ps`, `docker stop <nom>`) |
+| Segueixo veient el disseny antic, el footer vell o sense imatges | Bundle JS en caché o imatge Docker antiga | `docker compose down && docker compose up --build --force-recreate` + **Ctrl+Shift+R** |
+| Els enllaços `urukais.com` / `El llibre` no fan res | Versió antiga del JS carregada | `curl -s localhost:3000/ -o /tmp/p.html && grep app-version /tmp/p.html` → ha de dir `2.0.1` |
+| Les imatges del 2077 donen 404 | Build antic sense `public/img/futur` | Reconstrueix la imatge del frontend (`--build` sense caché: `docker compose build --no-cache frontend`) |
+| El mur diu *Error de connexió* | El backend no escolta o Nginx no el troba | `curl localhost:5000/health` i `docker compose logs backend` |
+| El cooldown del mur no funciona darrere de proxy | Cal confiar en el proxy | Ja configurat: `app.set("trust proxy", 1)` |
+
+**Saber quin projecte ocupa un port**
+
+```bash
+sudo ss -lptn 'sport = :3000'      # procés i PID
+docker ps --format '{{.Names}}\t{{.Ports}}'
+```
 
 ---
 
