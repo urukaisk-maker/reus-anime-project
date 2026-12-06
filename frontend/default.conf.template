@@ -9,7 +9,6 @@ server {
   location = /index.html {
     add_header Cache-Control "no-store, no-cache, must-revalidate" always;
     add_header Pragma "no-cache" always;
-    expires 0;
   }
 
   # Els assets porten hash al nom: es poden cachejar per sempre.

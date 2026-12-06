@@ -205,6 +205,20 @@ La línia temporal connecta el present (2026) amb aquestes visions: Xarxa Camp (
 
 ---
 
+## 🩺 Doctor (saber en quin port es veu)
+
+Si no saps si el panell està aixecat, en quin port o si és la versió nova:
+
+```bash
+bash scripts/doctor.sh
+```
+
+Comprova `.env`, contenidors, ports publicats (`docker port`), tots els candidats
+(3000, 3080, 5173, 8080), la versió real del panell a cada URL i la salut de l'API.
+Et diu exactament quina URL obrir.
+
+---
+
 ## 🧯 Problemes habituals
 
 | Símptoma | Causa | Solució |
