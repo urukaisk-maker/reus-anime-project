@@ -13,9 +13,9 @@ services:
     build: ./frontend
     container_name: reus-anime-frontend
     ports:
-      # Si el 3000 està ocupat (Pardo Agenda, etc.):
-      #   FRONTEND_PORT=3080 docker compose up
-      - "${FRONTEND_PORT:-3000}:80"
+      # 3080 per defecte: el 3000 sol estar ocupat per altres projectes.
+      # Es pot canviar:  FRONTEND_PORT=3000 docker compose up
+      - "${FRONTEND_PORT:-3080}:80"
     depends_on:
       - backend
     restart: unless-stopped

@@ -77,12 +77,12 @@ La novetat de la versió **2.0** és **Futur 2077**: sis imatges generades amb I
 ```bash
 git clone https://github.com/urukaisk-maker/reus-anime-project.git
 cd reus-anime-project
-docker compose up --build
+sudo docker compose up -d --build
 ```
 
 | Servei | URL per defecte | Canviar el port |
 |---|---|---|
-| Panell | http://localhost:3000 | `FRONTEND_PORT=3080 docker compose up` |
+| Panell | http://localhost:3080 | `FRONTEND_PORT=3000 docker compose up` |
 | API | http://localhost:5000/api/data | `BACKEND_PORT=5050 docker compose up` |
 | Salut | http://localhost:5000/health | — |
 
@@ -103,18 +103,20 @@ make doctor    # diagnòstic: ports, versions, API
 > **Important:** `docker compose up` sense `-d` deixa els contenidors en primer pla.
 > Si tanques la terminal o fas `Ctrl+C`, **s'aturen**. Fes servir `-d` (o `make up`).
 
-> **El port 3000 està ocupat?** Molt habitual si tens altres projectes (Pardo Agenda, etc.).
-> Arrenca amb un altre port i llestos:
+> **Per què el 3080 i no el 3000?** Perquè el 3000 és el port més disputat: si hi tens
+> qualsevol altra app (Pardo Agenda, un dashboard, un `npm run dev`…), el contenidor no
+> pot publicar-hi i sembla que "no funcioni".
+>
+> Pots canviar-lo quan vulguis:
 >
 > ```bash
-> FRONTEND_PORT=3080 docker compose up --build
-> # → http://localhost:3080
+> FRONTEND_PORT=4000 docker compose up --build   # → http://localhost:4000
 > ```
 >
-> Pots deixar-ho fixat en un `.env` al costat del `docker-compose.yml`:
+> O deixar-lo fixat en un `.env` al costat del `docker-compose.yml`:
 >
 > ```bash
-> echo "FRONTEND_PORT=3080" >> .env
+> echo "FRONTEND_PORT=4000" >> .env
 > ```
 
 ### Opció B — Node directe (desenvolupament)
@@ -235,9 +237,9 @@ Et diu exactament quina URL obrir.
 
 | Símptoma | Causa | Solució |
 |---|---|---|
-| A `localhost:3000` surt **una altra aplicació** (una agenda, un dashboard…) | Un altre projecte ocupa el port 3000; el contenidor del 2077 no ha arrencat | `FRONTEND_PORT=3080 docker compose up --build` o atura l'altre projecte (`docker ps`, `docker stop <nom>`) |
+| A `localhost:3000` surt **una altra aplicació** (una agenda, un dashboard…) | Un altre projecte ocupa el port 3000 | Obre el **3080** (port per defecte del projecte) o para l'altre projecte (`docker ps`, `docker stop <nom>`) |
 | Segueixo veient el disseny antic, el footer vell o sense imatges | Bundle JS en caché o imatge Docker antiga | `docker compose down && docker compose up --build --force-recreate` + **Ctrl+Shift+R** |
-| Els enllaços `urukais.com` / `El llibre` no fan res | Versió antiga del JS carregada | `curl -s localhost:3000/ -o /tmp/p.html && grep app-version /tmp/p.html` → ha de dir `2.0.1` |
+| Els enllaços `urukais.com` / `El llibre` no fan res | Versió antiga del JS carregada | `curl -s localhost:3080/ -o /tmp/p.html && grep app-version /tmp/p.html` → ha de dir `2.0.1` |
 | Les imatges del 2077 donen 404 | Build antic sense `public/img/futur` | Reconstrueix la imatge del frontend (`--build` sense caché: `docker compose build --no-cache frontend`) |
 | Tanco la terminal i el panell deixa de respondre | `docker compose up` en **primer pla**: `Ctrl+C` atura els contenidors | Arrenca en segon pla: `sudo docker compose up -d --build` (o `make up`) |
 | `permission denied ... unix:///var/run/docker.sock` | El teu usuari no pot parlar amb el dimoni de Docker | Prefixa `sudo` (`sudo docker compose ps`) o afegeix-te al grup: `sudo usermod -aG docker $USER` i torna a entrar a la sessió |
@@ -248,7 +250,7 @@ Et diu exactament quina URL obrir.
 **Saber quin projecte ocupa un port**
 
 ```bash
-sudo ss -lptn 'sport = :3000'      # procés i PID
+sudo ss -lptn 'sport = :3000'      # canvia el port que vulguis comprovar
 docker ps --format '{{.Names}}\t{{.Ports}}'
 ```
 

@@ -27,7 +27,7 @@ if [ -f .env ]; then
   . ./.env 2>/dev/null || true
 fi
 
-FRONT_PORT="${FRONTEND_PORT:-3000}"
+FRONT_PORT="${FRONTEND_PORT:-3080}"
 BACK_PORT="${BACKEND_PORT:-5000}"
 
 # ---------------------------------------------------------------- docker
@@ -122,7 +122,7 @@ echo
 bold "· Resum"
 echo "  Obre el port que apareix com a PANELL 2077 a la llista de dalt."
 echo "  Si el contenidor està aturat:        sudo docker compose up -d --build"
-echo "  Si el 3000 està ocupat:              FRONTEND_PORT=3080 sudo docker compose up -d --build"
+echo "  Un altre port:                       FRONTEND_PORT=4000 sudo docker compose up -d --build"
 echo "  Desenvolupament sense Docker:        cd frontend && npm run dev   (+ backend a :5000)"
 echo
 echo "  Verifica la versió al navegador:  Ctrl+Shift+R  →  footer: v2.0.1"
