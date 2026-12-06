@@ -287,10 +287,20 @@ Configuració del projecte a Vercel:
 
 | Camp | Valor |
 |---|---|
-| Root Directory | `frontend` |
+| Root Directory | **`frontend`** (imprescindible) |
 | Framework | Vite |
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
+
+> **Per què no "Services"?** Vercel detecta el monorepo i proposa desplegar
+> `backend` (Express) + `frontend` com a serveis. No és bona idea aquí: el backend
+> desa els missatges en un JSON al disc, i les funcions de Vercel tenen el sistema
+> de fitxers **efímer i de només lectura** — el mur i els kudos es trencarien.
+> Publica només el frontend (snapshot) i, si vols el mur actiu, allotja l'Express
+> en un contenidor (Koyeb/Render) i apunta-hi `VITE_API_URL`.
+
+`frontend/vercel.json` ja fixa framework, comandes, output i capçaleres de caché,
+així que l'import només necessita el *Root Directory* correcte.
 
 Si el backend viu en un altre host (Koyeb, Render, un VPS…), defineix la variable i
 redeploya; el mur i els kudos tornaran a funcionar:
