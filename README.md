@@ -273,11 +273,46 @@ docker build -t reus-anime-frontend ./frontend
 
 ---
 
+### ▲ Vercel (panell estàtic)
+
+El panell es pot publicar com a web estàtica: les dades viatgen al build.
+
+- `scripts/sync-data.mjs` copia `backend/data/db.json` a `frontend/src/data/snapshot.json`
+  (s'executa sol amb `prebuild`).
+- Si `/api/data` no respon, l'app fa servir el snapshot: **zones, futur 2077, missions,
+  inventari i còdex funcionen igual**. El mur queda en **mode lectura** i ho explica.
+- El peu mostra l'origen: `DADES: API` o `DADES: SNAPSHOT`.
+
+Configuració del projecte a Vercel:
+
+| Camp | Valor |
+|---|---|
+| Root Directory | `frontend` |
+| Framework | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+
+Si el backend viu en un altre host (Koyeb, Render, un VPS…), defineix la variable i
+redeploya; el mur i els kudos tornaran a funcionar:
+
+```bash
+VITE_API_URL=https://el-teu-backend.example.com
+```
+
+Regenerar el snapshot a mà:
+
+```bash
+node scripts/sync-data.mjs   # o: cd frontend && npm run sync:data
+```
+
+---
+
 ## 🗺️ Roadmap
 
 - [x] Redisseny 2.0 + navegació sticky + footer complet
 - [x] Finestra emergent del portal (urukais.com)
 - [x] Arxiu **Futur 2077** amb 6 visions i línia temporal
+- [x] Desplegament estàtic a Vercel amb snapshot de dades
 - [ ] Comptes d'usuari i *kudos* persistents al servidor
 - [ ] Mapa interactiu real amb Leaflet sobre les coordenades
 - [ ] Versió en castellà i anglès del còdex

@@ -2,7 +2,7 @@ import ActionLink from "./ActionLink.jsx";
 import { SITE, linkKind, popupClick } from "../config.js";
 import { playClick } from "../utils/audio.js";
 
-export default function Footer({ profile, tabs = [], activeTab, onTab, onNavigate }) {
+export default function Footer({ profile, tabs = [], activeTab, onTab, onNavigate, dataSource = "api" }) {
   const year = new Date().getFullYear();
   const links = (profile?.links || []).filter((l) => linkKind(l) !== "demo");
 
@@ -24,6 +24,9 @@ export default function Footer({ profile, tabs = [], activeTab, onTab, onNavigat
         </span>
         <span className="footer-status-item">SECTOR: BAIX CAMP · TARRAGONÈS</span>
         <span className="footer-status-item footer-status-hide">v{SITE.version}</span>
+        <span className="footer-status-item footer-status-hide">
+          DADES: {dataSource === "api" ? "API" : "SNAPSHOT"}
+        </span>
         <span className="footer-status-item footer-status-right">41.1556 N · 1.1076 E</span>
       </div>
 

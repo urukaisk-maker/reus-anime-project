@@ -1,0 +1,758 @@
+{
+  "profile": {
+    "name": "Manuel Casimiro Carrasco",
+    "alias": "urukaisk-maker",
+    "title": "Full Stack Developer · Reus · Tarragona",
+    "tagline": "Código, patrimonio mediterráneo y cultura digital.",
+    "bio": "Desarrollador full stack afincado en Reus, con base operativa en Tarragona. Construyo productos web donde la identidad visual tiene peso: interfaces con carácter, backends sólidos y despliegues que aguantan. Me interesa la intersección entre el patrimonio cultural del Camp de Tarragona y la cultura digital contemporánea.",
+    "location": "Reus · Tarragona · Catalunya",
+    "links": [
+      {
+        "label": "Entrar al sector",
+        "url": "#",
+        "kind": "demo"
+      },
+      {
+        "label": "urukais.com",
+        "url": "https://urukais.com",
+        "kind": "portal"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/urukaisk-maker",
+        "kind": "external"
+      },
+      {
+        "label": "El llibre",
+        "url": "https://libro.urukais.com/",
+        "kind": "external"
+      },
+      {
+        "label": "Portfolio",
+        "url": "#",
+        "kind": "portfolio"
+      },
+      {
+        "label": "Avís legal",
+        "url": "#",
+        "kind": "legal"
+      },
+      {
+        "label": "Privacitat",
+        "url": "#",
+        "kind": "privacidad"
+      }
+    ],
+    "website": "https://urukais.com",
+    "book": "https://libro.urukais.com/",
+    "email": "urukaisk@gmail.com"
+  },
+  "locations": [
+    {
+      "id": "placa-prim",
+      "name": "Plaça de Prim",
+      "region": "Reus",
+      "zoneType": "spawn",
+      "level": 12,
+      "rarity": "R",
+      "power": 780,
+      "tag": "Zona segura · Vértice central",
+      "image": "/img/placa-prim.jpg",
+      "reward": "Cafè cibernètic x3",
+      "description": "Corazón neurálgico de Reus presidido por la estatua del General Prim. Punto de reaparición de todo desarrollador. Aquí se compran cafés cibernéticos, se planifican misiones y se cierran los tratos antes de salir al Baix Camp."
+    },
+    {
+      "id": "campanar-sant-pere",
+      "name": "Campanar de Sant Pere",
+      "region": "Reus",
+      "zoneType": "dungeon",
+      "level": 45,
+      "rarity": "SSR",
+      "power": 2600,
+      "tag": "Calabozo vertical",
+      "image": "/img/campanar-sant-pere.jpg",
+      "reward": "Parche d'actualització crític",
+      "description": "Torre de alta dificultad. Los programadores deben escalar sus pisos resolviendo acertijos de código y lógica para desbloquear parches que eviten caídas del sistema en toda la comarca."
+    },
+    {
+      "id": "casa-navas",
+      "name": "Casa Navàs",
+      "region": "Reus",
+      "zoneType": "guild",
+      "level": 38,
+      "rarity": "SSR",
+      "power": 2200,
+      "tag": "Gremi de disseny UI/UX",
+      "image": "/img/casa-navas.jpg",
+      "reward": "Skin modernista llegendària",
+      "description": "Joya modernista de Lluís Domènech i Montaner en la Plaça del Mercadal. Cuartel general del Gremio de Arquitectos Estéticos. Una de las pocas obras modernistas de Europa que conserva su decoración original íntegra."
+    },
+    {
+      "id": "gaudi-centre",
+      "name": "Gaudí Centre",
+      "region": "Reus",
+      "zoneType": "lab",
+      "level": 25,
+      "rarity": "SR",
+      "power": 1450,
+      "tag": "Laboratori de realitats alternatives",
+      "image": "/img/gaudi-centre.jpg",
+      "reward": "Algoritme geomètric",
+      "description": "Centro de investigación tecnológica donde se manipulan las leyes de la física y la geometría. Aquí nacen los algoritmos innovadores que rompen con los límites tradicionales del software."
+    },
+    {
+      "id": "mercat-central-reus",
+      "name": "Mercat Central de Reus",
+      "region": "Reus",
+      "zoneType": "shop",
+      "level": 18,
+      "rarity": "R",
+      "power": 950,
+      "tag": "Mercat d'objectes",
+      "image": "/img/mercat-central-reus.jpg",
+      "reward": "Avellanes del Camp",
+      "description": "Mercado con más de un siglo de historia. Producto local, avellanas, vermut de proximidad y arquitectura de hierro y vidrio. Zona de intercambio de recursos entre clanes."
+    },
+    {
+      "id": "santuari-misericordia",
+      "name": "Santuari de Misericòrdia",
+      "region": "Reus",
+      "zoneType": "spawn",
+      "level": 28,
+      "rarity": "SR",
+      "power": 1800,
+      "tag": "Zona sagrada · Patrona de Reus",
+      "image": "/img/santuari-misericordia.jpg",
+      "reward": "Benedicció de la Mare de Déu",
+      "description": "Construido en el lugar donde, según la leyenda, en 1592 la Virgen María se apareció a la pastora Isabel Besora, librando a la ciudad de la peste. Gaudí profesaba una devoción especial a esta Virgen."
+    },
+    {
+      "id": "teatre-fortuny",
+      "name": "Teatre Fortuny",
+      "region": "Reus",
+      "zoneType": "lab",
+      "level": 32,
+      "rarity": "SR",
+      "power": 1950,
+      "tag": "Temple de les arts escèniques",
+      "image": "/img/teatre-fortuny.jpg",
+      "reward": "Partitura synthwave llegendària",
+      "description": "Inaugurado en 1882 en la Plaça de Prim, es una auténtica joya del patrimonio cultural de Reus. Escenario donde se coordinan programaciones intensas, multidisciplinares y de calidad."
+    },
+    {
+      "id": "anfiteatro-tarraco",
+      "name": "Amfiteatre de Tarraco",
+      "region": "Tarragona",
+      "zoneType": "dungeon",
+      "level": 40,
+      "rarity": "SSR",
+      "power": 2400,
+      "tag": "Patrimoni UNESCO",
+      "image": "/img/anfiteatro-tarraco.jpg",
+      "reward": "Fragment de pedra romana",
+      "description": "Amfiteatro romano del siglo II frente al Mediterráneo. Uno de los conjuntos arqueológicos más importantes de la península. Sus ecos resuenan entre hologramas y ruinas milenarias."
+    },
+    {
+      "id": "balco-mediterrani",
+      "name": "Balcó del Mediterrani",
+      "region": "Tarragona",
+      "zoneType": "vista",
+      "level": 30,
+      "rarity": "SR",
+      "power": 1900,
+      "tag": "Mirador urbà",
+      "image": "/img/balco-mediterrani.jpg",
+      "reward": "Ruta marítima desbloquejada",
+      "description": "El puntet més famós. Vista directa sobre el puerto y el mar. Tradición de tocar la barana per tornar a la ciutat. Punto de desbloqueo de rutas marítimas del sector oriental."
+    },
+    {
+      "id": "catedral-tarragona",
+      "name": "Catedral de Tarragona",
+      "region": "Tarragona",
+      "zoneType": "guild",
+      "level": 35,
+      "rarity": "SSR",
+      "power": 2100,
+      "tag": "Nucli històric",
+      "image": "/img/catedral-tarragona.jpg",
+      "reward": "Benedicció del codi net",
+      "description": "Seu gótica construida sobre una basílica romana. Coronando la Part Alta, vertebra el núcleo medieval. Los clanes locales la usan como punto de reunión neutral."
+    }
+  ],
+  "missions": [
+    {
+      "id": "docker-deploy",
+      "title": "Deploy containeritzat",
+      "difficulty": "★★★",
+      "progress": 75,
+      "reward": "500 XP · Insígnia Docker",
+      "description": "Aconseguir que els contenidors de backend i frontend arrenquin en un sol 'docker compose up' sense fum."
+    },
+    {
+      "id": "font-warnings",
+      "title": "Caça de warnings",
+      "difficulty": "★★",
+      "progress": 40,
+      "reward": "200 XP · Silenci al DevTools",
+      "description": "Eliminar tots els avisos de tipografia i consola per assolir un entorn net i professional."
+    },
+    {
+      "id": "muro-vivo",
+      "title": "Mur viu",
+      "difficulty": "★★",
+      "progress": 60,
+      "reward": "300 XP · Community badge",
+      "description": "Aconseguir que el mur de missatges tingui activitat real i persistència al servidor."
+    },
+    {
+      "id": "patrimoni-digital",
+      "title": "Patrimoni digital",
+      "difficulty": "★★★★",
+      "progress": 30,
+      "reward": "1000 XP · Títol: Cronista del Baix Camp",
+      "description": "Convertir tota la història de Reus i Tarragona en contingut navegable sense perdre rigor."
+    },
+    {
+      "id": "tronada-deploy",
+      "title": "Tronada de Misericòrdia",
+      "difficulty": "★★★★★",
+      "progress": 15,
+      "reward": "2000 XP · Deploy massiu a producció",
+      "description": "Event de temporada. Desplegament massiu a producció amb explosions visuals, neó a la pantalla i zero downtime. Inspirat en la tronada que dona inici a les festes."
+    },
+    {
+      "id": "gegants-correfoc",
+      "title": "Correfoc de Diables",
+      "difficulty": "★★★★",
+      "progress": 50,
+      "reward": "800 XP · Insígnia de foc",
+      "description": "Netejar el codi de males pràctiques mentre els Diables de Reus cremen els bugs. El Ball de Diables té referències des de 1771."
+    },
+    {
+      "id": "castells-tripleta",
+      "title": "Tripleta Màgica",
+      "difficulty": "★★★★★",
+      "progress": 25,
+      "reward": "1500 XP · Camisa marró dels Xiquets",
+      "description": "Assolir la Tripleta Màgica amb els Xiquets de Reus. Fundats el 1981, la seva camisa és marró com l'avellana. Un repte històric."
+    },
+    {
+      "id": "vermut-buff",
+      "title": "Ruta del Vermut",
+      "difficulty": "★",
+      "progress": 90,
+      "reward": "300 XP · Poció de maná",
+      "description": "Completar la ruta del vermut pels bars del centre de Reus. Reus és la capital del vermut. En el segle passat s'exportava a mig món."
+    },
+    {
+      "id": "patrimoni-80",
+      "title": "Els 80 edificis",
+      "difficulty": "★★★★",
+      "progress": 35,
+      "reward": "1200 XP · Títol: Cronista Modernista",
+      "description": "Catalogar i documentar els gairebé 80 edificis modernistes de Reus. Casa Navàs, Institut Pere Mata, Casa Rull i Casa Gasull són algunes de les joies."
+    }
+  ],
+  "items": [
+    {
+      "id": "vermut",
+      "name": "Vermut de Reus",
+      "type": "consumible",
+      "rarity": "SR",
+      "effect": "Restaura 100% del manà i aplica buff de coding speed durant 4h.",
+      "icon": "🍷"
+    },
+    {
+      "id": "cafe-cyber",
+      "name": "Cafè Cibernètic",
+      "type": "consumible",
+      "rarity": "R",
+      "effect": "Elimina la fatiga. Permet compilar dues vegades seguides sense error.",
+      "icon": "☕"
+    },
+    {
+      "id": "romesco",
+      "name": "Salsa Romesco",
+      "type": "arma",
+      "rarity": "SR",
+      "effect": "Augmenta el dany crític en discussions sobre gastronomia local.",
+      "icon": "🌰"
+    },
+    {
+      "id": "gegant",
+      "name": "Gegant de Sant Pere",
+      "type": "invocació",
+      "rarity": "SSR",
+      "effect": "Invoca un aliat que desplega codi per tu durant 3 commits.",
+      "icon": "🎭"
+    },
+    {
+      "id": "fibra",
+      "name": "Fibra del Baix Camp",
+      "type": "millora permanent",
+      "rarity": "SSR",
+      "effect": "+50% a la velocitat de resposta de la xarxa local.",
+      "icon": "🛰"
+    },
+    {
+      "id": "mocador",
+      "name": "Mocador de la Misericòrdia",
+      "type": "relíquia",
+      "rarity": "SSR",
+      "effect": "Protegeix contra caigudes de producció en dies festius.",
+      "icon": "🎀"
+    },
+    {
+      "id": "avellana",
+      "name": "Avellana de Reus",
+      "type": "consumible",
+      "rarity": "SR",
+      "effect": "Restaura energia i aplica buff de concentració. DOP protegida.",
+      "icon": "🌰"
+    },
+    {
+      "id": "mulassa",
+      "name": "Mulassa",
+      "type": "invocació",
+      "rarity": "SSR",
+      "effect": "Invoca la mula gegant de peluix marró que obre pas entre multituds.",
+      "icon": "🐴"
+    },
+    {
+      "id": "drac-reus",
+      "name": "Drac de Reus",
+      "type": "arma",
+      "rarity": "SSR",
+      "effect": "Element de foc. Cremi bugs i males pràctiques amb pirotècnia.",
+      "icon": "🐉"
+    },
+    {
+      "id": "camisa-marro",
+      "name": "Camisa Marró",
+      "type": "armadura",
+      "rarity": "SR",
+      "effect": "Equipament oficial dels Xiquets de Reus. +30% resistència en diades castelleres.",
+      "icon": "👕"
+    }
+  ],
+  "categories": [
+    {
+      "id": "historia",
+      "name": "Història",
+      "icon": "📜",
+      "description": "Dos mil anys de memòria col·lectiva, des de la Tarraco romana fins a la ciutat modernista del segle XIX.",
+      "subcategories": [
+        {
+          "id": "epoca-romana",
+          "name": "Època Romana",
+          "items": [
+            "Tarraco, capital de la Hispània Citerior",
+            "Amfiteatre, circ i teatre romans",
+            "Muralles, aqüeducte de les Ferreres i arc de Berà"
+          ]
+        },
+        {
+          "id": "edat-mitjana",
+          "name": "Edat Mitjana",
+          "items": [
+            "Formació dels nuclis de Reus i Tarragona",
+            "Camí de Sant Jaume pel Baix Camp",
+            "Gremis, confraries i economia artesana"
+          ]
+        },
+        {
+          "id": "segle-xix",
+          "name": "Segle XIX",
+          "items": [
+            "Reus com a bressol del modernisme a Catalunya",
+            "Puixança del comerç d'aiguardent i avellanes",
+            "El general Prim i la seva empremta política"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modernisme",
+      "name": "Modernisme",
+      "icon": "🏛",
+      "description": "Reus és el segon bressol modernista de Catalunya. Una ciutat on l'arquitectura de finals del XIX encara es respira carrer a carrer.",
+      "subcategories": [
+        {
+          "id": "gaudi",
+          "name": "Antoni Gaudí",
+          "items": [
+            "Nascut a Reus el 1852",
+            "Formació a l'Escola d'Arquitectura de Barcelona",
+            "La Sagrada Família com a obra universal"
+          ]
+        },
+        {
+          "id": "domenech",
+          "name": "Lluís Domènech i Montaner",
+          "items": [
+            "Casa Navàs (1901-1908), icona reusenca",
+            "Institut Pere Mata, obra mestra modernista",
+            "Palau de la Música Catalana a Barcelona"
+          ]
+        },
+        {
+          "id": "cases",
+          "name": "Ruta de cases modernistes",
+          "items": [
+            "Casa Rull (Reus)",
+            "Casa Gasull (Reus)",
+            "Casa Pinyol (Reus)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gastronomia",
+      "name": "Gastronomia",
+      "icon": "🍷",
+      "description": "El vermut, els calçots i els mercats defineixen el paladar del Camp de Tarragona.",
+      "subcategories": [
+        {
+          "id": "vermut",
+          "name": "El Vermut de Reus",
+          "items": [
+            "Vermut negre i vermut blanc de producció local",
+            "Ruta del Vermut pel centre de Reus",
+            "Fabricació artesanal amb tradició des del segle XIX"
+          ]
+        },
+        {
+          "id": "calcot",
+          "name": "Calçots i calçotades",
+          "items": [
+            "Calçotada tradicional al Baix Camp",
+            "Valls i Reus com a epicentre de la temporada",
+            "Salsa romesco com a patrimoni gastronòmic"
+          ]
+        },
+        {
+          "id": "postres",
+          "name": "Postres i dolços",
+          "items": [
+            "Menjar blanc",
+            "Coca de Sant Pere",
+            "Avellanes i fruits secs del Camp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "festes",
+      "name": "Festes i Tradicions",
+      "icon": "🎉",
+      "description": "El calendari festiu de Reus i Tarragona és un dels més rics de Catalunya.",
+      "subcategories": [
+        {
+          "id": "sant-pere",
+          "name": "Festa Major de Sant Pere",
+          "items": [
+            "Corpus i processons tradicionals",
+            "Seguici popular, gegants i nans",
+            "Revetlla de Sant Pere al centre"
+          ]
+        },
+        {
+          "id": "carnaval",
+          "name": "Carnaval de Reus",
+          "items": [
+            "Rua de comparses i carrosses",
+            "Enterrament de la sardina",
+            "Concursos de disfresses i música en directe"
+          ]
+        },
+        {
+          "id": "misericordia",
+          "name": "Festa de Misericòrdia",
+          "items": [
+            "Tronada i espectacle pirotècnic",
+            "Processó al santuari",
+            "Diada castellera i seguici festiu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cultura-popular",
+      "name": "Cultura Popular",
+      "icon": "🎭",
+      "description": "Gegants, diables, castellers i bèsties de foc. El patrimoni festiu de Reus és un dels més rics de Catalunya.",
+      "subcategories": [
+        {
+          "id": "gegants",
+          "name": "Gegants i Nanos",
+          "items": [
+            "Documentats des del segle XVIII",
+            "Dotze gegants amb la parella de japonesos",
+            "Els Nanos actuals són hereus dels de 1899"
+          ]
+        },
+        {
+          "id": "diables",
+          "name": "Diables i Bèsties de Foc",
+          "items": [
+            "Ball de Diables documentat des de 1771",
+            "El Drac, la Víbria, la Cabra i els Bous de Foc",
+            "Correfoc de Misericòrdia amb XX edicions"
+          ]
+        },
+        {
+          "id": "castellers",
+          "name": "Món Casteller",
+          "items": [
+            "Xiquets de Reus fundats el 1981",
+            "Camisa marró com l'avellana",
+            "Creu de Sant Jordi el 2006"
+          ]
+        },
+        {
+          "id": "seguici",
+          "name": "Seguici Festiu",
+          "items": [
+            "La Mulassa, mula gegant de peluix marró",
+            "L'Àliga, element destacat del seguici",
+            "El Seguici de Sant Pere i Misericòrdia"
+          ]
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "gaudi",
+      "name": "Antoni Gaudí",
+      "era": "1852 · 1926",
+      "role": "Arquitecte",
+      "initials": "AG",
+      "bio": "Geni universal del modernisme. Nascut a Reus, va transformar Barcelona amb la Sagrada Família, la Pedrera i el Park Güell."
+    },
+    {
+      "id": "prim",
+      "name": "Joan Prim",
+      "era": "1814 · 1870",
+      "role": "Militar i polític",
+      "initials": "JP",
+      "bio": "General i president del Consell de Ministres d'Espanya. Figura clau de la política del segle XIX, nascut a Reus."
+    },
+    {
+      "id": "fortuny",
+      "name": "Marià Fortuny",
+      "era": "1838 · 1874",
+      "role": "Pintor",
+      "initials": "MF",
+      "bio": "Pintor reusenc de fama internacional. Admirat per la seva tècnica i el seu color, va morir prematurament a Roma."
+    },
+    {
+      "id": "espriu",
+      "name": "Salvador Espriu",
+      "era": "1913 · 1985",
+      "role": "Poeta i dramaturg",
+      "initials": "SE",
+      "bio": "Un dels grans poetes catalans del segle XX. Autor de 'La pell de brau' i 'Cementiri de Sinera'."
+    },
+    {
+      "id": "jujol",
+      "name": "Josep Maria Jujol",
+      "era": "1879 · 1949",
+      "role": "Arquitecte",
+      "initials": "JJ",
+      "bio": "Col·laborador de Gaudí i autor d'obres plenes de color i fantasia. Va treballar a Reus, Tarragona i Sant Joan Despí."
+    },
+    {
+      "id": "amoros",
+      "name": "Xavier Amorós",
+      "era": "1923 · 2012",
+      "role": "Poeta i escriptor",
+      "initials": "XA",
+      "bio": "Cronista de la memòria popular de Reus. La seva obra retrata la ciutat i la seva gent amb tendresa i humor."
+    },
+    {
+      "id": "xiquets",
+      "name": "Colla Jove Xiquets de Reus",
+      "era": "1981 · actualitat",
+      "role": "Colla castellera",
+      "initials": "XR",
+      "bio": "Una de les colles castelleres referents del Camp de Tarragona. Porten el nom de Reus arreu de Catalunya."
+    },
+    {
+      "id": "gent",
+      "name": "La gent del carrer",
+      "era": "sempre",
+      "role": "Ànima de la ciutat",
+      "initials": "GR",
+      "bio": "Vermuters, botiguers, castellers i veïns que fan de Reus i Tarragona ciutats vives. Ells són el veritable patrimoni."
+    },
+    {
+      "id": "joan-rebull",
+      "name": "Joan Rebull",
+      "era": "1899 · 1981",
+      "role": "Escultor",
+      "initials": "JR",
+      "bio": "Escultor reusenc de renom internacional. La seva obra, de formes sòlides i serenes, és present a Reus i arreu de Catalunya."
+    },
+    {
+      "id": "joaquim-bartrina",
+      "name": "Joaquim Maria Bartrina",
+      "era": "1850 · 1880",
+      "role": "Escriptor",
+      "initials": "JB",
+      "bio": "Un dels personatges més interessants i polifacètics del segle XIX català. Nascut a Reus, la seva obra poètica va marcar una època."
+    },
+    {
+      "id": "bernat-calbo",
+      "name": "Bernat Calvó",
+      "era": "1180 · 1243",
+      "role": "Religiós i bisbe",
+      "initials": "BC",
+      "bio": "Fill il·lustre de Reus. Bisbe de Vic i conseller reial, va ser una figura clau de l'Església catalana medieval."
+    },
+    {
+      "id": "isabel-besora",
+      "name": "Isabel Besora",
+      "era": "segle XVI",
+      "role": "Pastora · Llegenda",
+      "initials": "IB",
+      "bio": "Pastora a qui, segons la llegenda de 1592, la Mare de Déu de Misericòrdia es va aparèixer, salvant la ciutat de la pesta."
+    },
+    {
+      "id": "xiquets-fundadors",
+      "name": "Fundadors dels Xiquets",
+      "era": "18 nov 1981",
+      "role": "Castellers",
+      "initials": "XF",
+      "bio": "Grup de joves que van fundar els Xiquets de Reus coincidint amb el 125è aniversari del ferrocarril a la ciutat."
+    }
+  ],
+  "future": {
+    "intro": "L'any 2077, Reus i Tarragona no són ciutats del passat: són infraestructura viva. Hem reconstruït sis coordenades a partir del patrimoni real —la plaça, el campanar, el mercat, l'amfiteatre, el balcó i la catedral— per imaginar com hi viuríem si el Camp de Tarragona continués construint-se amb el mateix material que sempre l'ha definit: pedra, vi, mar i xarxa.",
+    "visions": [
+      {
+        "id": "reus-placa-2077",
+        "name": "Plaça de Prim · Districte Zero",
+        "region": "Reus",
+        "year": 2077,
+        "tag": "Districte hologràfic",
+        "coords": "41.1556 N · 1.1076 E",
+        "image": "/img/futur/reus-2077-placa-prim.jpg",
+        "description": "El centre neuràlgic del sector. L'estàtua del General Prim ja no és bronze: és una projecció que canvia de discurs cada hora i s'esborrona quan plou. Sota els porxos conviuen bars de vermut sintètic, botigues de recanvis per a implants i el mercat negre de dades més antic del Baix Camp. Segueix sent el punt de reaparició de tothom.",
+        "tech": [
+          "Holografia civil",
+          "Vermut sintètic",
+          "Drons de repartiment",
+          "Mercat de dades"
+        ]
+      },
+      {
+        "id": "reus-campanar-2077",
+        "name": "Campanar de Sant Pere · Nucli de dades",
+        "region": "Reus",
+        "year": 2075,
+        "tag": "Torre de comunicacions",
+        "coords": "41.1543 N · 1.1092 E",
+        "image": "/img/futur/reus-2077-campanar.jpg",
+        "description": "La torre més difícil del mapa. El campanar conserva la pedra original, però des de 2075 allotja el nucli de dades del Camp: anells hologràfics, antenes i un abocador de codi que goteja per les façanes. Qui aconsegueix pujar fins a la cel·la de les campanes pot desbloquejar un parche crític per a tota la comarca.",
+        "tech": [
+          "Nucli de dades",
+          "Antenes en anell",
+          "Drons de vigilància",
+          "Escalat d'accés"
+        ]
+      },
+      {
+        "id": "reus-mercat-2077",
+        "name": "Mercat Central · Cuina augmentada",
+        "region": "Reus",
+        "year": 2071,
+        "tag": "Economia local",
+        "coords": "41.1568 N · 1.1090 E",
+        "image": "/img/futur/reus-2077-mercat.jpg",
+        "description": "L'arquitectura de ferro i vidre s'ha mantingut intacta; el que ha canviat és el que s'hi ven. Etiquetes de preu flotants, braços robòtics que serveixen vermut i parades de calçots amb traçabilitat quàntica. El mercat és l'últim lloc de Reus on encara es discuteix de viva veu, sense intermediaris.",
+        "tech": [
+          "Etiquetes AR",
+          "Robòtica de barra",
+          "Traçabilitat alimentària",
+          "Moneda local"
+        ]
+      },
+      {
+        "id": "tarragona-amfiteatre-2077",
+        "name": "Amfiteatre de Tarraco · Arena de combat",
+        "region": "Tarragona",
+        "year": 2077,
+        "tag": "Patrimoni actiu",
+        "coords": "41.1144 N · 1.2589 E",
+        "image": "/img/futur/tarragona-2077-amfiteatre.jpg",
+        "description": "Dos mil anys després, l'amfiteatre torna a omplir-se. Les grades romanes s'han restaurat i el públic assisteix a combats hologràfics entre equips de programadors, amb àrbitres digitals i projeccions de la multitud antiga. El mar continua a sota, tan blau que sembla renderitzat.",
+        "tech": [
+          "Arena hologràfica",
+          "Restauració romana",
+          "Espectacle en directe",
+          "Maglev litoral"
+        ]
+      },
+      {
+        "id": "tarragona-balco-2077",
+        "name": "Balcó del Mediterrani · Mirador orbital",
+        "region": "Tarragona",
+        "year": 2077,
+        "tag": "Infraestructura litoral",
+        "coords": "41.1149 N · 1.2536 E",
+        "image": "/img/futur/tarragona-2077-balco.jpg",
+        "description": "El balcó segueix sent el millor lloc per mirar el mar, només que ara el mar té granges verticals flotants, airships de càrrega i una onada hologràfica de trenta metres que s'enlaira cada vespre. La barana original es conserva: és patrimoni, i ningú no la toca.",
+        "tech": [
+          "Arcologies flotants",
+          "Agricultura vertical",
+          "Airships",
+          "Espectacle lumínic"
+        ]
+      },
+      {
+        "id": "tarragona-catedral-2077",
+        "name": "Catedral de Tarragona · Claustre de llum",
+        "region": "Tarragona",
+        "year": 2073,
+        "tag": "Cultura i memòria",
+        "coords": "41.1195 N · 1.2580 E",
+        "image": "/img/futur/tarragona-2077-catedral.jpg",
+        "description": "El claustre s'ha convertit en un arxiu viu: vitralls hologràfics que reprodueixen la llum de cada època i un rosetó projectat des del campanar que gira sobre la ciutat. La Part Alta conserva els carrers estrets i els fanals de paper; la diferència és que ara les pedres tenen xarxa.",
+        "tech": [
+          "Vitralls hologràfics",
+          "Arxiu viu",
+          "Pedra connectada",
+          "Il·luminació cívica"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "year": 2026,
+        "title": "Neix el panell",
+        "text": "Reus i Tarragona entren al mapa digital amb zones, missions i memòria local."
+      },
+      {
+        "year": 2034,
+        "title": "Xarxa Camp",
+        "text": "Fibra quàntica fins als nuclis del Baix Camp i el Tarragonès; el teletreball deixa de dependre de Barcelona."
+      },
+      {
+        "year": 2045,
+        "title": "Vermut 2.0",
+        "text": "Les bodegues històriques de Reus produeixen el primer vermut de recepta oberta i traçabilitat pública."
+      },
+      {
+        "year": 2058,
+        "title": "Tarraco Vertical",
+        "text": "El litoral s'omple de granges verticals i el port es reconverteix en infraestructura verda."
+      },
+      {
+        "year": 2077,
+        "title": "Districte Zero",
+        "text": "Reus i Tarragona funcionen com un sol sistema urbà: patrimoni, xarxa i mar en la mateixa capa."
+      }
+    ]
+  }
+}

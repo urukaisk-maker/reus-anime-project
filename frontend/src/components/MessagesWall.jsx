@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { apiUrl } from "../config.js";
 import { playClick, playSuccess } from "../utils/audio.js";
 
 export default function MessagesWall() {
@@ -7,6 +8,7 @@ export default function MessagesWall() {
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(null);
+  const [apiDown, setApiDown] = useState(false);
   const [liked, setLiked] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("liked-messages") || "[]");
@@ -17,11 +19,15 @@ export default function MessagesWall() {
 
   async function load() {
     try {
-      const r = await fetch("/api/messages");
+      const r = await fetch(apiUrl("/api/messages"));
+      if (!r.ok) throw new Error("HTTP " + r.status);
       const data = await r.json();
       setMessages(Array.isArray(data) ? data : []);
+      setApiDown(false);
     } catch {
-      setError("No s'han pogut carregar els missatges.");
+      // Sense backend (versió publicada estàtica): mur en mode lectura.
+      setApiDown(true);
+      setMessages([]);
     }
   }
 
@@ -33,11 +39,11 @@ export default function MessagesWall() {
 
   async function submit(e) {
     e.preventDefault();
-    if (!author.trim() || !text.trim()) return;
+    if (apiDown || !author.trim() || !text.trim()) return;
     setSending(true);
     setError(null);
     try {
-      const r = await fetch("/api/messages", {
+      const r = await fetch(apiUrl("/api/messages"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ author, text })
@@ -60,7 +66,7 @@ export default function MessagesWall() {
     if (liked.includes(id)) return;
     playClick();
     try {
-      const r = await fetch(`/api/messages/${id}/like`, { method: "POST" });
+      const r = await fetch(apiUrl(`/api/messages/${id}/like`), { method: "POST" });
       if (!r.ok) throw new Error();
       const updated = await r.json();
       setMessages((prev) => prev.map((m) => (m.id === id ? updated : m)));
@@ -77,6 +83,14 @@ export default function MessagesWall() {
           <h3>Deixa el teu missatge</h3>
           <p>Els missatges es guarden al servidor. Màxim 250 caràcters. Cooldown 20s.</p>
         </header>
+
+        {apiDown && (
+          <p className="wall-offline">
+            <strong>Mur en mode lectura.</strong> Aquesta versió publicada no té backend
+            connectat, així que no es poden enviar missatges nous ni donar kudos. La resta
+            del panell funciona amb les dades del build.
+          </p>
+        )}
 
         <label className="field">
           <span>Nom</span>
@@ -104,7 +118,7 @@ export default function MessagesWall() {
 
         {error && <p className="wall-error">{error}</p>}
 
-        <button type="submit" disabled={sending || !author.trim() || !text.trim()}>
+        <button type="submit" disabled={apiDown || sending || !author.trim() || !text.trim()}>
           {sending ? "ENVIANT..." : "ENVIAR AL SECTOR"}
         </button>
       </form>
@@ -116,7 +130,11 @@ export default function MessagesWall() {
         </header>
 
         {messages.length === 0 && (
-          <p className="empty">Sigues el primer a deixar un missatge.</p>
+          <p className="empty">
+            {apiDown
+              ? "El mur necessita la API. Quan connectem el backend, els missatges apareixeran aquí."
+              : "Sigues el primer a deixar un missatge."}
+          </p>
         )}
 
         {messages.map((m) => {
