@@ -18,7 +18,7 @@ import CyberRain from "./components/CyberRain.jsx";
 import Portfolio from "./pages/Portfolio.jsx";
 import Legal from "./pages/Legal.jsx";
 import NotFound from "./pages/NotFound.jsx";
-import { NAV_TABS, openPopup } from "./config.js";
+import { NAV_TABS, SITE } from "./config.js";
 import { playClick } from "./utils/audio.js";
 
 export default function App() {
@@ -32,6 +32,10 @@ export default function App() {
   const firstRender = useRef(true);
 
   useEffect(() => {
+    console.info(
+      `%c REUS // TARRAGONA · v${SITE.version} `,
+      "background:linear-gradient(90deg,#22e6ff,#ff2fa4);color:#05030d;font-weight:700;padding:2px 6px;border-radius:4px"
+    );
     fetch("/api/data")
       .then((r) => {
         if (!r.ok) throw new Error("HTTP " + r.status);
@@ -75,14 +79,13 @@ export default function App() {
     if (id === "demo") {
       setPage(null);
       setTab("zones");
+      // Si ja érem al panell, cal baixar-hi igualment.
+      if (panelRef.current) {
+        panelRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       return;
     }
     setPage(id);
-  }
-
-  function openPortal(url, options) {
-    playClick();
-    openPopup(url, "urukais-portal", options);
   }
 
   const visions = data?.future?.visions || [];
@@ -97,7 +100,6 @@ export default function App() {
         page={page}
         onTab={goTab}
         onHome={goHome}
-        onPortal={() => openPortal("https://urukais.com")}
       />
       <div className="shell">{children}</div>
     </div>
@@ -147,7 +149,6 @@ export default function App() {
           <Hero
             profile={data.profile}
             onNavigate={openPage}
-            onPortal={openPortal}
             visions={visions.length}
           />
           <Ticker />
@@ -186,7 +187,7 @@ export default function App() {
             </main>
           </section>
 
-          <BookBanner onPortal={openPortal} />
+          <BookBanner />
         </>
       )}
 
@@ -196,7 +197,6 @@ export default function App() {
         activeTab={page ? null : tab}
         onTab={goTab}
         onNavigate={openPage}
-        onPortal={openPortal}
       />
     </>
   );

@@ -13,22 +13,37 @@ export const SITE = {
   repo: "https://github.com/urukaisk-maker/reus-anime-project",
   portfolio: "https://urukais-portafolio.vercel.app/",
   location: "Reus · Tarragona · Catalunya",
-  version: "2.0.0"
+  version: "2.0.1"
 };
 
-// Si un enllaç no porta `kind`, l'endevinem pel text (compatibilitat amb db.json antic).
+// Si un enllaç no porta `kind`, l'endevinem pel text.
+// (Així una versió nova del frontend funciona també amb un db.json antic.)
 const KIND_BY_LABEL = {
+  "entrar al sector": "demo",
+  explorar: "demo",
+  demo: "demo",
   github: "external",
   "el libro": "external",
+  "el llibre": "external",
   libro: "external",
+  llibre: "external",
   "urukais.com": "portal",
   web: "portal",
+  portal: "portal",
   portfolio: "portfolio",
-  demo: "demo",
   "aviso legal": "legal",
   "avís legal": "legal",
   privacidad: "privacidad",
   privacitat: "privacidad"
+};
+
+// Si l'URL del db és només "#", agafem la URL real del destí conegut.
+const URL_BY_KIND = {
+  portal: SITE.website,
+  legal: null,
+  privacidad: null,
+  demo: null,
+  portfolio: null
 };
 
 export function linkKind(link) {
@@ -37,12 +52,30 @@ export function linkKind(link) {
   return KIND_BY_LABEL[String(link.label || "").toLowerCase()] || "external";
 }
 
+/** URL efectiva d'un enllaç (mai retorna "#"). */
+export function linkUrl(link) {
+  if (!link) return null;
+  const raw = typeof link.url === "string" ? link.url.trim() : "";
+  if (raw && raw !== "#") return raw;
+
+  const kind = linkKind(link);
+  if (URL_BY_KIND[kind]) return URL_BY_KIND[kind];
+
+  const label = String(link.label || "").toLowerCase();
+  if (/llibre|libro/.test(label)) return SITE.book;
+  if (/github/.test(label)) return SITE.github;
+  return null;
+}
+
 /**
- * Obre una finestra emergent centrada. Si el navegador la bloqueja,
- * cau cap a una pestanya nova perquè el botó mai no quedi mort.
+ * Obre una finestra emergent centrada.
+ * Retorna la finestra o `null` si el navegador la bloqueja.
+ * Els enllaços que l'utilitzen són <a href> reals, així que si retorna null
+ * el navegador obre la pestanya normalment: el botó mai no queda mort.
  */
 export function openPopup(url, name = "urukais-portal", options = {}) {
-  if (!url) return null;
+  if (!url || typeof window === "undefined") return null;
+
   const width = options.width || 520;
   const height = options.height || 780;
   const screenLeft = window.screenLeft ?? window.screenX ?? 0;
@@ -73,18 +106,35 @@ export function openPopup(url, name = "urukais-portal", options = {}) {
     win = null;
   }
 
-  if (!win) {
-    // Bloquejada o no suportada: obrim pestanya normal.
-    window.open(url, "_blank", "noopener,noreferrer");
-    return null;
-  }
+  if (!win) return null;
 
   try {
     win.opener = null;
   } catch {
     /* cross-origin: no cal fer res */
   }
-  win.focus();
+  try {
+    win.focus();
+  } catch {
+    /* alguns navegadors no deixen enfocar */
+  }
+  return win;
+}
+
+/**
+ * Handler per a un <a href> que ha d'obrir finestra emergent.
+ * Si el popup s'obre, cancel·la la navegació perquè no surtin dues finestres.
+ */
+export function popupClick(event, url, options) {
+  const win = openPopup(url, "urukais-portal", options);
+  if (win) event.preventDefault();
+  return win;
+}
+
+/** Per a botons (no enllaços): popup amb fallback a pestanya nova. */
+export function openPopupWithFallback(url, options) {
+  const win = openPopup(url, "urukais-portal", options);
+  if (!win) window.open(url, "_blank", "noopener,noreferrer");
   return win;
 }
 

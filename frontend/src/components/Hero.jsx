@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { linkKind, SITE } from "../config.js";
-import { playClick } from "../utils/audio.js";
+import ActionLink from "./ActionLink.jsx";
+import { linkKind, popupClick, SITE } from "../config.js";
 
 const PRIMARY_KINDS = ["demo", "portal", "external"];
 
@@ -21,29 +21,11 @@ function useLocalClock(timeZone = "Europe/Madrid") {
   }
 }
 
-export default function Hero({ profile, onNavigate, onPortal, visions = 0 }) {
+export default function Hero({ profile, onNavigate, visions = 0 }) {
   const clock = useLocalClock();
   const links = profile?.links || [];
   const primary = links.filter((l) => PRIMARY_KINDS.includes(linkKind(l))).slice(0, 3);
   const secondary = links.filter((l) => !primary.includes(l));
-
-  function run(link) {
-    playClick();
-    const kind = linkKind(link);
-    if (kind === "portal") {
-      onPortal(link.url);
-      return;
-    }
-    if (kind === "external") {
-      window.open(link.url, "_blank", "noopener,noreferrer");
-      return;
-    }
-    if (kind === "demo") {
-      onNavigate("demo");
-      return;
-    }
-    onNavigate(kind);
-  }
 
   return (
     <section className="hero">
@@ -85,22 +67,28 @@ export default function Hero({ profile, onNavigate, onPortal, visions = 0 }) {
 
           <div className="hero-actions">
             {primary.map((l) => (
-              <button
+              <ActionLink
                 key={l.label}
-                type="button"
+                link={l}
+                onNavigate={onNavigate}
                 className={`cta ${linkKind(l) === "portal" ? "cta-portal" : "cta-primary"}`}
-                onClick={() => run(l)}
               >
-                {l.label}
-                {linkKind(l) === "portal" && <span aria-hidden="true"> ↗</span>}
-              </button>
+                {l.label}{["portal", "external"].includes(linkKind(l)) ? " ↗" : ""}
+              </ActionLink>
             ))}
+
             {secondary.length > 0 && (
               <div className="hero-secondary">
                 {secondary.map((l) => (
-                  <button key={l.label} type="button" className="cta-ghost" onClick={() => run(l)}>
+                  <ActionLink
+                    key={l.label}
+                    link={l}
+                    onNavigate={onNavigate}
+                    className="cta-ghost"
+                  >
                     {l.label}
-                  </button>
+                    {["portal", "external"].includes(linkKind(l)) ? " ↗" : ""}
+                  </ActionLink>
                 ))}
               </div>
             )}
@@ -146,17 +134,16 @@ export default function Hero({ profile, onNavigate, onPortal, visions = 0 }) {
             ))}
           </div>
 
-          <button
-            type="button"
+          <a
             className="hud-portal"
-            onClick={() => {
-              playClick();
-              onPortal(SITE.website);
-            }}
+            href={SITE.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => popupClick(e, SITE.website)}
           >
             <span className="hud-portal-label">PORTAL DE L'AUTOR</span>
             <span className="hud-portal-url">urukais.com ↗</span>
-          </button>
+          </a>
         </aside>
       </div>
     </section>

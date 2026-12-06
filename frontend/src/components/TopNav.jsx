@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import MusicToggle from "./MusicToggle.jsx";
-import { SITE } from "../config.js";
+import { SITE, popupClick } from "../config.js";
 import { playClick } from "../utils/audio.js";
 
-export default function TopNav({ tabs, active, onTab, onHome, onPortal, page }) {
+export default function TopNav({ tabs, active, onTab, onHome, page }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -63,11 +63,18 @@ export default function TopNav({ tabs, active, onTab, onHome, onPortal, page }) 
 
         <div className="nav-actions">
           <MusicToggle />
-          <button type="button" className="portal-btn" onClick={onPortal} title="Obrir urukais.com en una finestra emergent">
+          <a
+            className="portal-btn"
+            href={SITE.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Obrir urukais.com en una finestra emergent"
+            onClick={(e) => popupClick(e, SITE.website)}
+          >
             <span className="portal-dot" aria-hidden="true" />
             urukais.com
             <span className="portal-arrow" aria-hidden="true">↗</span>
-          </button>
+          </a>
           <button
             type="button"
             className={`nav-burger ${open ? "is-open" : ""}`}

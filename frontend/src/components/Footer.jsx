@@ -1,9 +1,10 @@
-import { SITE, linkKind } from "../config.js";
+import ActionLink from "./ActionLink.jsx";
+import { SITE, linkKind, popupClick } from "../config.js";
 import { playClick } from "../utils/audio.js";
 
-export default function Footer({ profile, tabs = [], activeTab, onTab, onNavigate, onPortal }) {
+export default function Footer({ profile, tabs = [], activeTab, onTab, onNavigate }) {
   const year = new Date().getFullYear();
-  const links = profile?.links || [];
+  const links = (profile?.links || []).filter((l) => linkKind(l) !== "demo");
 
   function goTab(id) {
     playClick();
@@ -13,15 +14,6 @@ export default function Footer({ profile, tabs = [], activeTab, onTab, onNavigat
   function goPage(id) {
     playClick();
     onNavigate && onNavigate(id);
-  }
-
-  function goLink(link) {
-    playClick();
-    const kind = linkKind(link);
-    if (kind === "portal") return onPortal(link.url || SITE.website);
-    if (kind === "external") return window.open(link.url, "_blank", "noopener,noreferrer");
-    if (kind === "demo") return goTab("zones");
-    return goPage(kind);
   }
 
   return (
@@ -52,26 +44,25 @@ export default function Footer({ profile, tabs = [], activeTab, onTab, onNavigat
             desenvolupador a Reus i Tarragona.
           </p>
           <div className="footer-brand-actions">
-            <button
-              type="button"
+            <a
               className="portal-btn portal-btn-sm"
-              onClick={() => {
-                playClick();
-                onPortal(SITE.website);
-              }}
+              href={SITE.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => popupClick(e, SITE.website)}
             >
               <span className="portal-dot" aria-hidden="true" />
               urukais.com
               <span className="portal-arrow" aria-hidden="true">↗</span>
-            </button>
+            </a>
             <a
               className="footer-icon-link"
               href={SITE.github}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="GitHub de l'autor"
             >
-              GitHub
+              GitHub ↗
             </a>
           </div>
         </div>
@@ -105,21 +96,28 @@ export default function Footer({ profile, tabs = [], activeTab, onTab, onNavigat
           <ul>
             {links.map((l) => (
               <li key={l.label}>
-                <button type="button" className="link-btn" onClick={() => goLink(l)}>
+                <ActionLink
+                  link={l}
+                  className="link-btn"
+                  onNavigate={onNavigate}
+                  title={l.label}
+                >
                   <span className="footer-bullet" aria-hidden="true">▸</span>
                   {l.label}
-                  {linkKind(l) === "portal" && <span className="footer-ext" aria-hidden="true">↗</span>}
-                </button>
+                  {["portal", "external"].includes(linkKind(l)) && (
+                    <span className="footer-ext" aria-hidden="true">↗</span>
+                  )}
+                </ActionLink>
               </li>
             ))}
             <li>
-              <a className="link-btn" href={SITE.book} target="_blank" rel="noreferrer">
+              <a className="link-btn" href={SITE.book} target="_blank" rel="noopener noreferrer">
                 <span className="footer-bullet" aria-hidden="true">▸</span> El llibre
                 <span className="footer-ext" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
-              <a className="link-btn" href={SITE.repo} target="_blank" rel="noreferrer">
+              <a className="link-btn" href={SITE.repo} target="_blank" rel="noopener noreferrer">
                 <span className="footer-bullet" aria-hidden="true">▸</span> Codi font
                 <span className="footer-ext" aria-hidden="true">↗</span>
               </a>
